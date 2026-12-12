@@ -1,4 +1,12 @@
 # AccessMate — Accessible Campus Navigation, Digital QR Gate Pass & Escort Dispatch Platform
+ PROJECT of [ NEXAURA TEAM ]
+ [Team Head ] Abyaan Basit (Gen AI coder and ApI Handler with UI/UX) 
+ Abdul Basit (Operations and Media Manager)
+ Abdur Rehman Butt (Site testing and Review)
+
+ portfolio link : https://zer0-day.ai.studio
+
+ 
 Here is the live link : https://accessmate.ai.studio
 
 
@@ -6,7 +14,7 @@ Here is the live link : https://accessmate.ai.studio
 Here is the log file (Errors saves link) : https://github.com/4byaan-07/Access-Mate/blob/main/server/logger.test.ts
 
 
-Here is the technical instruction and architechture pdf : AccessMate_Complete_Technical_and_Pitch_Documentation.pdf .
+Here is the technical instruction and architechture pdf : https://github.com/4byaan-07/Access-Mate/blob/main/AccessMate_Complete_Technical_and_Pitch_Documentation.pdf 
 
 
 **Active Pilot Institution:** Allama Iqbal Open University (AIOU), Sector H-8, Ashfaq Ahmed Road, Islamabad, Pakistan  

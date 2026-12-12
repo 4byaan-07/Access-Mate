@@ -2,6 +2,10 @@
 Here is the live link : https://accessmate.ai.studio
 
 
+
+Here is the log file (Errors saves link) : https://github.com/4byaan-07/Access-Mate/blob/main/server/logger.test.ts
+
+
 Here is the technical instruction and architechture pdf : AccessMate_Complete_Technical_and_Pitch_Documentation.pdf .
 
 

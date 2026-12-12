@@ -1,8 +1,8 @@
 # AccessMate — Accessible Campus Navigation, Digital QR Gate Pass & Escort Dispatch Platform
  PROJECT of [ NEXAURA TEAM ]
- [Team Head ] Abyaan Basit (Gen AI coder and ApI Handeler with UI/UX) 
- Abdul Basit (Operations and Media Manager)
- Abdur Rehman Butt (Site testing and Review)
+ [Team Head ] Abyaan Basit (Gen AI coder and ApI Handeler with UI/UX) ;
+ Abdul Basit (Bug bounty and Media Manager) ;
+ Abdur Rehman Butt (Site testing and Review) ;
 
  portfolio link : https://zer0-day.ai.studio
 

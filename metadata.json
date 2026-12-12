@@ -1,0 +1,10 @@
+{
+  "name": "AccessMate",
+  "description": "Accessible campus navigation, student assistance, digital QR gate visitor entry, and campus data management platform for Allama Iqbal Open University (AIOU), Sector H-8, Islamabad.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,39 @@
+Build **AccessMate** — an accessible campus wayfinding, digital gate QR entry/exit, and shuttle platform exclusively for **Allama Iqbal Open University (AIOU), Sector H-8, Islamabad** (never showing off-campus destinations outside university boundaries).
+
+### 1. Visual Branding, Icons & Watermark
+- **Institutional Identity**: Clean light architectural palette (`#F6F8F6` background, `#FFFFFF` cards, `#0B5D3B` AIOU emerald green accent, `#0F1F18` deep forest ink).
+- **Top Header**:
+  - Left brand block: Display the **AccessMate pin-cap emblem** (`/assets/aistudio/accessmate_selected_icon_932314db.png`) beside "AccessMate · AIOU H-8". Clicking returns to the Startup Screen.
+  - Center navigation bar: Render leading icons before **Navigate**, **Directory**, **Transport**, **Gate Pass**, and **Dashboard**. On hover/focus, morph each button cleanly into a custom SVG shape (e.g., **Navigate** converts into a Google Maps-style pin pointer, **Directory** into a building blueprint icon, **Transport** into a shuttle icon, **Gate Pass** into a QR icon, **Dashboard** into a grid layout).
+  - Right CTA: `Scan Gate QR` button.
+- **Full-App Background Watermark**: Place a fixed, centered, subtle (`opacity-[0.11]`, `mix-blend-multiply`, `pointer-events-none`) AIOU crest behind the entire app (`StartupScreen` and main `App` layout).
+
+### 2. Startup Screen (`?autostart=1` bypasses)
+- Three clear entry pathways:
+  1. **Visitor** — opens QR Gate Check-In (`Gate 1`).
+  2. **Student** — opens step-free wheelchair wayfinding from `Gate 1` to `Central Library`.
+  3. **Navigate Map** — opens the interactive campus map directly.
+- Below the cards, show a dedicated **Administrative Login** section leading to the staff operations console.
+- Bilingual **English / اردو (RTL)** switch in the header and toolbar.
+
+### 3. Strictly AIOU-Only Campus Map + Turn-by-Turn Navigation System
+- **AIOU Campus Map (Primary Default View)**:
+  - Interactive architectural SVG map of AIOU Sector H-8 showing all 16 university blocks, Gates 1–3, Central Boulevard, step-free corridors, stairs/ramps, shuttle stops, and live obstacle notices.
+- **Bounded Google Maps (AIOU) View (Secondary Switch)**:
+  - Dynamically grounds AIOU Sector H-8 via Google Places API (`Place.searchByText`), centers tightly inside campus (`minZoom: 17`, `tilt: 45`, `clickableIcons: false`), and applies strict `restriction: { latLngBounds, strictBounds: true }` so panning/zooming never leaves university boundaries.
+- **Reliable `Start Navigation` System (Both Map Views)**:
+  - Wayfinding rail supports 4 mobility profiles (`Wheelchair` step-free, `Standard`, `Visual Aid`, `Shaded`) via shortest-path calculation, searchable filters, and Campus Assistant Q&A.
+  - Clicking **`Start Navigation`**:
+    - Checks same-origin (`from === to`) with a clear warning instead of instantly arriving.
+    - Never auto-ends on click: tracks live device GPS inside AIOU Sector H-8 or seamlessly activates `AIOU Guided Walk` when browser GPS is unavailable or outside Sector H-8.
+    - Displays a live navigation HUD (turn-by-turn instruction in EN/UR, remaining distance in meters, ETA, compass bearing, Pause/Resume, Replay Route, EN/UR Voice Guidance via `speechSynthesis`, Re-center, and explicit `End Navigation`).
+
+### 4. Visitor QR Gate Check-In, Checkout & Escort System
+- **Gate Pass & QR Standees**: Printable QR standees for Gates 1–3 and mobile visitor check-in supporting CNIC/Passport ID selection, ID photo upload/camera capture, purpose of visit, destination block, and vehicle details.
+- **Generated QR Pass & Checkout System**:
+  - Generates a downloadable/printable digital visitor pass with a scannable QR code embedding the exit checkout verification link.
+  - Visitors can tap `Check Out Visitor Pass` directly or gate security staff can scan/verify/check out the QR token in real time, logging exit timestamps.
+- **Wheelchair Escort & Barrier Reporting**: Visitors/students can request wheelchair/sight-guide escorts or report campus obstacles (broken ramps, blocked paths) that dynamically re-route paths when verified.
+
+### 5. Staff Operations Console & Persistence
+- Role-based staff authentication (`Security Officer`, `Accessibility Coordinator`, `Campus Admin`) via Express + SQLite backend (`/api/*`) managing visitor gate register, QR pass verification & checkout, escort dispatch, barrier notice moderation, and shuttle updates.

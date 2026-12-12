@@ -1,6 +1,10 @@
 # AccessMate — Accessible Campus Navigation, Digital QR Gate Pass & Escort Dispatch Platform
-Here is the live link : accessmate.ai.studio
-Here is the technical instruction and architechture pdf : AccessMate_Complete_Technical_and_Pitch_Documentation.pdf
+Here is the live link : https://accessmate.ai.studio
+
+
+Here is the technical instruction and architechture pdf : AccessMate_Complete_Technical_and_Pitch_Documentation.pdf .
+
+
 **Active Pilot Institution:** Allama Iqbal Open University (AIOU), Sector H-8, Ashfaq Ahmed Road, Islamabad, Pakistan  
 **Languages:** English (`LTR`) & Urdu / اردو (`RTL`) with bilingual Web Speech API voice guidance
 

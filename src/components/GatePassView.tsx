@@ -537,7 +537,7 @@ export function GatePassView({
           <div className="surface-panel bg-white border border-[#D8E0DA] rounded-xl divide-y divide-[#EAEFEA] no-print">
             <div className="p-4">
               <h2 className="font-display text-sm font-semibold text-[#0F1F18]">
-                AIOU H-8 entrance checkpoints
+                Campus entrance checkpoints
               </h2>
               <p className="mt-0.5 text-xs text-[#5A6B62]">
                 Each gate generates a unique URL so visitor logs tag the exact entry point automatically.
@@ -574,7 +574,7 @@ export function GatePassView({
                   size={224}
                   label={`QR code for ${selectedGate.name} visitor self-registration`}
                 />
-                <p className="mt-2.5 font-mono text-xs text-[#4D6056]">{selectedGate.code} · {campus.institution.id}</p>
+                <p className="mt-2.5 font-mono text-xs text-[#4D6056]">{selectedGate.code} · {campus.institution.shortName}</p>
               </div>
 
               <div className="flex-1 space-y-4 text-center md:text-left min-w-0">

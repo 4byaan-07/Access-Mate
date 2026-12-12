@@ -667,7 +667,7 @@ export function NavigateView({
                       aria-hidden="true"
                     />
                     <label htmlFor="campus-quick-search" className="sr-only">
-                      Search AIOU buildings, departments, or facilities
+                      Search Campus buildings, departments, or facilities
                     </label>
                     <input
                       id="campus-quick-search"
@@ -857,7 +857,7 @@ export function NavigateView({
                   className="p-3 border-t border-[#E4EAE6] flex items-center gap-2 bg-[#FAFBF9]"
                 >
                   <label htmlFor="assistant-question" className="sr-only">
-                    Ask a question about AIOU Sector H-8
+                    Ask a question about Campus
                   </label>
                   <input
                     id="assistant-question"
@@ -983,7 +983,7 @@ export function NavigateView({
               Core services at Sector H-8
             </h2>
             <p className="text-sm text-[#4F6158]">
-              Built specifically around Allama Iqbal Open University’s main Islamabad campus layout and gate workflow.
+              Built specifically around the main campus layout and gate workflow.
             </p>
           </div>
           <p className="text-xs text-[#5B6D64] tabular-nums">
@@ -994,7 +994,7 @@ export function NavigateView({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           <article className="surface-panel bg-white border border-[#DCE3DE] rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E7ECE8]">
-              <CampusImage imageKey="courtyard" fallbackTitle="AIOU Accessible Courtyard" />
+              <CampusImage imageKey="courtyard" fallbackTitle="Campus Accessible Courtyard" />
             </div>
             <div className="p-5 flex-1 flex flex-col">
               <p className="text-xs text-[#5B6D64]">Directory · Accessibility audit</p>
@@ -1017,7 +1017,7 @@ export function NavigateView({
 
           <article className="surface-panel bg-white border border-[#DCE3DE] rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E7ECE8]">
-              <CampusImage imageKey="library" fallbackTitle="AIOU Central Library" />
+              <CampusImage imageKey="library" fallbackTitle="Campus Central Library" />
             </div>
             <div className="p-5 flex-1 flex flex-col">
               <p className="text-xs text-[#5B6D64]">Student support · Assistive tech</p>
@@ -1048,7 +1048,7 @@ export function NavigateView({
 
           <article className="surface-panel bg-white border border-[#DCE3DE] rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E7ECE8]">
-              <CampusImage imageKey="gate" fallbackTitle="AIOU Gate 1 Digital QR Check-In" />
+              <CampusImage imageKey="gate" fallbackTitle="Campus Gate 1 Digital QR Check-In" />
             </div>
             <div className="p-5 flex-1 flex flex-col">
               <p className="text-xs text-[#5B6D64]">Security · Paperless gate register</p>

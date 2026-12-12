@@ -88,7 +88,7 @@ export function ReportBarrierModal({
               Report an accessibility barrier
             </h2>
             <p className="mt-0.5 text-xs text-[#54665D]">
-              Submitted for Allama Iqbal Open University (Sector H-8) facilities review.
+              Submitted for Campus (Sector H-8) facilities review.
             </p>
           </div>
           <button

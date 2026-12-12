@@ -489,7 +489,7 @@ export function CampusMapSvg({
             viewBox={`0 0 ${MAP_W} ${MAP_H}`}
             className="absolute inset-0 w-full h-full select-none"
             role="img"
-            aria-label="Interactive architectural map of Allama Iqbal Open University, Sector H-8, Islamabad"
+            aria-label="Interactive architectural map of Campus, Sector H-8, Islamabad"
           >
             {/* Outer Islamabad Sector H-8 land field */}
             <rect x="0" y="0" width={MAP_W} height={MAP_H} fill="#E6ECE7" />

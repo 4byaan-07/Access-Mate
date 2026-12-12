@@ -160,7 +160,7 @@ export function DashboardGateRegister({
       entries.find((item) => item.vehiclePlate && item.vehiclePlate.toUpperCase() === term);
 
     if (!match) {
-      setGuardLookupMessage(`No AIOU gate record matched "${term}".`);
+      setGuardLookupMessage(`No Campus gate record matched "${term}".`);
       return false;
     }
     setSelected(match);

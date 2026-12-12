@@ -277,10 +277,10 @@ export function DashboardView({
             </h1>
             <p className="text-sm text-[#4B5D54] leading-relaxed">
               {authStatus?.needsSetup
-                ? 'Claim the initial administrator account to secure AIOU Sector H-8 campus records, accessibility reports, and visitor CNIC logs.'
+                ? 'Claim the initial administrator account to secure Campus records, accessibility reports, and visitor CNIC logs.'
                 : authStatus?.usesEnvOverride
                   ? 'Enter the administrator passcode configured for this deployment to access campus records and the digital gate register.'
-                  : 'Sign in with your administrator credentials to manage AIOU buildings, shuttles, accessibility reports, and visitor gate passes.'}
+                  : 'Sign in with your administrator credentials to manage Campus buildings, shuttles, accessibility reports, and visitor gate passes.'}
             </p>
           </div>
 
@@ -321,7 +321,7 @@ export function DashboardView({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@aiou.edu.pk"
+                  placeholder="admin@campus.edu.pk"
                   className="w-full h-11 px-3 text-sm border border-[#CED7D1] rounded-lg focus:border-[#0B5D3B]"
                 />
               </div>
@@ -386,7 +386,7 @@ export function DashboardView({
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder={authStatus?.usesEnvOverride ? 'operator@aiou.edu.pk (optional)' : 'admin@aiou.edu.pk'}
+                  placeholder={authStatus?.usesEnvOverride ? 'operator@campus.edu.pk (optional)' : 'admin@campus.edu.pk'}
                   className="w-full h-11 px-3 text-sm border border-[#CED7D1] rounded-lg focus:border-[#0B5D3B]"
                 />
               </div>
@@ -488,7 +488,7 @@ export function DashboardView({
         <div className="bg-white border-b border-[#DDE3DF] px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs text-[#5B6D64]">
-              <span>AIOU Sector H-8</span>
+              <span>Campus Sector H-8</span>
               <span aria-hidden="true"> / </span>
               <span className="text-[#0F1F18] font-medium">{currentNav.label}</span>
             </p>
@@ -784,7 +784,7 @@ export function DashboardView({
                   {overview && overview.gateBreakdown.length > 0 && (
                     <section className="bg-white border border-[#D8E0DA] rounded-xl p-5 space-y-3">
                       <h2 className="font-display text-sm font-semibold text-[#0F1F18]">
-                        Active load by AIOU gate
+                        Active load by Campus gate
                       </h2>
                       <div className="divide-y divide-[#EDF1EE] text-xs">
                         {overview.gateBreakdown.map((gate) => (

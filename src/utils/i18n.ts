@@ -9,14 +9,14 @@ export const URDU_BUILDING_NAMES: Record<string, string> = {
   'aiou-medical': 'میڈیکل سینٹر و ڈسپنسری',
   'aiou-press': 'پرنٹنگ پریس و میلنگ بلاک',
   'aiou-vc-admin': 'وی سی سیکرٹریٹ و ایڈمن بلاک',
-  'aiou-masjid': 'جامع مسجد علامہ اقبال اوپن یونیورسٹی',
+  'aiou-masjid': 'جامع مسجد کیمپس',
   'aiou-hostels': 'طلبہ ہاسٹلز و گیسٹ ہاؤس',
   'aiou-cafeteria': 'مرکزی کیفے ٹیریا و بینک انکلیو',
   'aiou-ict-exam': 'آئی سی ٹی و امتحانات کمپلیکس',
   'aiou-central-library': 'مرکزی لائبریری',
   'aiou-sciences': 'فیکلٹی آف سائنسز بلاک',
   'aiou-social-edu': 'فیکلٹی آف ایجوکیشن و سوشل سائنسز',
-  'aiou-auditorium': 'علامہ اقبال آڈیٹوریم',
+  'aiou-auditorium': 'مرکزی کیمپس آڈیٹوریم',
 };
 
 export const URDU_VISIT_PURPOSES: Record<string, string> = {
@@ -163,13 +163,13 @@ export const NAV_COPY = {
     filters: { all: 'All', ramp: 'Ramp', elevator: 'Elevator', restroom: 'Restroom', braille: 'Braille' },
     routeBtn: 'Route',
     resetSearch: 'Reset search',
-    noSearchMatches: 'No AIOU locations match your filter.',
-    assistantTitle: 'AIOU H-8 Campus Assistant',
+    noSearchMatches: 'No Campus locations match your filter.',
+    assistantTitle: 'Campus Assistant',
     assistantDesc:
       'Ask about departments, degree verification, ramps, elevators, Braille resources, shuttle timings, or active access notices.',
     suggestedQuestions: 'Suggested questions',
     assistantPlaceholder: 'Ask about a building or ramp…',
-    assistantLookingUp: 'Looking up verified AIOU campus records…',
+    assistantLookingUp: 'Looking up verified Campus records…',
   },
   ur: {
     pilotSubtitle: 'مرکزی پائلٹ کیمپس',
@@ -198,12 +198,12 @@ export const NAV_COPY = {
     routeBtn: 'راستہ دیکھیں',
     resetSearch: 'تلاش صاف کریں',
     noSearchMatches: 'آپ کے فلٹر کے مطابق کوئی مقام نہیں ملا۔',
-    assistantTitle: 'AIOU H-8 کیمپس معاون',
+    assistantTitle: 'کیمپس معاون',
     assistantDesc:
       'شعبہ جات، ڈگری تصدیق، ریمپ، لفٹ، بریل وسائل، شٹل اوقات یا رکاوٹوں کے بارے میں پوچھیں۔',
     suggestedQuestions: 'تجویز کردہ سوالات',
     assistantPlaceholder: 'عمارت یا ریمپ کے بارے میں پوچھیں…',
-    assistantLookingUp: 'تصدیق شدہ AIOU کیمپس ریکارڈ دیکھا جا رہا ہے…',
+    assistantLookingUp: 'تصدیق شدہ کیمپس ریکارڈ دیکھا جا رہا ہے…',
   },
 } as const;
 
@@ -213,14 +213,14 @@ export const GATE_COPY = {
     titleStandees: 'Campus gate QR standees',
     titleCheckIn: 'Visitor gate check-in',
     descStandees:
-      'Display these printable QR codes at AIOU Sector H-8 entrances. Visitors scan with a smartphone camera to log their entry automatically instead of signing paper registers.',
+      'Display these printable QR codes at Campus entrances. Visitors scan with a smartphone camera to log their entry automatically instead of signing paper registers.',
     descCheckIn:
       'Complete this form to register your visit digitally. Your CNIC photo and details are logged straight to the campus security gate desk.',
     tabCheckIn: 'Visitor Check-In',
     tabCheckInForm: 'Check-In Form',
     tabStandees: 'Gate QR Standees',
     section1: '1. Entrance checkpoint',
-    gateLabel: 'AIOU Sector H-8 entry gate',
+    gateLabel: 'Campus entry gate',
     section2: '2. Visitor identity & ID card',
     cnicBtn: 'CNIC',
     passportBtn: 'Passport',
@@ -254,7 +254,7 @@ export const GATE_COPY = {
     vehicleTypeLabel: 'Vehicle type',
     vehicleColorLabel: 'Color (optional)',
     vehicleColorPlaceholder: 'e.g., White',
-    footerNote: 'Entry is logged immediately into AIOU’s digital gate register.',
+    footerNote: 'Entry is logged immediately into the Campus digital gate register.',
     submitBusy: 'Recording Entry…',
     submitBtn: 'Check In & Generate Pass',
     passLogged: 'Automatic gate entry logged',
@@ -271,14 +271,14 @@ export const GATE_COPY = {
     titleStandees: 'کیمپس گیٹ کیو آر اسٹینڈیز',
     titleCheckIn: 'زائرین کا گیٹ چیک اِن',
     descStandees:
-      'AIOU سیکٹر H-8 کے داخلی دروازوں پر یہ پرنٹ شدہ کیو آر کوڈ آویزاں کریں۔ زائرین کاغذی رجسٹر کے بجائے اسمارٹ فون سے خودکار اندراج کر سکتے ہیں۔',
+      'کیمپس کے داخلی دروازوں پر یہ پرنٹ شدہ کیو آر کوڈ آویزاں کریں۔ زائرین کاغذی رجسٹر کے بجائے اسمارٹ فون سے خودکار اندراج کر سکتے ہیں۔',
     descCheckIn:
       'اپنا ڈیجیٹل وزٹ پاس بنانے کے لیے یہ فارم پُر کریں۔ آپ کی شناختی کارڈ تصویر اور تفصیلات براہِ راست گیٹ سیکیورٹی ڈیسک پر محفوظ ہوں گی۔',
     tabCheckIn: 'زائرین چیک اِن',
     tabCheckInForm: 'چیک اِن فارم',
     tabStandees: 'گیٹ کیو آر اسٹینڈیز',
     section1: '1. داخلی گیٹ کا انتخاب',
-    gateLabel: 'AIOU سیکٹر H-8 داخلی گیٹ',
+    gateLabel: 'کیمپس داخلی گیٹ',
     section2: '2. زائر کی شناخت اور شناختی کارڈ',
     cnicBtn: 'شناختی کارڈ',
     passportBtn: 'پاسپورٹ',
@@ -312,7 +312,7 @@ export const GATE_COPY = {
     vehicleTypeLabel: 'گاڑی کی قسم',
     vehicleColorLabel: 'رنگ (اختیاری)',
     vehicleColorPlaceholder: 'مثلاً سفید',
-    footerNote: 'آپ کا اندراج فوری طور پر AIOU کے ڈیجیٹل گیٹ رجسٹر میں محفوظ ہو جاتا ہے۔',
+    footerNote: 'آپ کا اندراج فوری طور پر کیمپس کے ڈیجیٹل گیٹ رجسٹر میں محفوظ ہو جاتا ہے۔',
     submitBusy: 'اندراج محفوظ ہو رہا ہے…',
     submitBtn: 'چیک اِن کریں اور پاس حاصل کریں',
     passLogged: 'خودکار گیٹ اندراج مکمل ہو گیا',
@@ -328,8 +328,8 @@ export const GATE_COPY = {
 
 export const STARTUP_COPY = {
   en: {
-    eyebrow: 'Allama Iqbal Open University · Sector H-8, Islamabad',
-    title: 'Choose how you are entering AIOU today',
+    eyebrow: 'Accessible Campus Platform · Sector H-8, Islamabad',
+    title: 'Choose how you are entering Campus today',
     subtitle:
       'Get step-free turn-by-turn directions, shuttle schedules, or your digital QR gate pass before heading onto campus.',
     visitorTitle: 'Visitor',
@@ -339,7 +339,7 @@ export const STARTUP_COPY = {
     studentDesc: 'Access step-free routes to faculty blocks, Braille library support, shuttle points, and wheelchair escorts.',
     studentCta: 'Open Student Hub',
     mapTitle: 'Navigate Map',
-    mapDesc: 'Jump straight to the interactive Google Maps & AIOU schematic with live GPS journey guidance.',
+    mapDesc: 'Jump straight to the interactive Google Maps & Campus schematic with live GPS journey guidance.',
     mapCta: 'Open Campus Map',
     adminEyebrow: 'University Security & Operations',
     adminTitle: 'Administrative Login',
@@ -347,8 +347,8 @@ export const STARTUP_COPY = {
     adminCta: 'Open Staff Console',
   },
   ur: {
-    eyebrow: 'علامہ اقبال اوپن یونیورسٹی · سیکٹر H-8، اسلام آباد',
-    title: 'آج آپ AIOU کیمپس میں کس حیثیت سے داخل ہو رہے ہیں؟',
+    eyebrow: 'قابلِ رسائی کیمپس پلیٹ فارم · سیکٹر H-8، اسلام آباد',
+    title: 'آج آپ کیمپس میں کس حیثیت سے داخل ہو رہے ہیں؟',
     subtitle:
       'کیمپس میں داخلے سے پہلے آسان راستے، شٹل اوقات، یا اپنا ڈیجیٹل کیو آر گیٹ پاس حاصل کریں۔',
     visitorTitle: 'زائر / مہمان',
@@ -358,7 +358,7 @@ export const STARTUP_COPY = {
     studentDesc: 'فیکلٹی بلاکس کے آسان راستے، بریل لائبریری، شٹل اسٹاپس، اور وہیل چیئر اسکارٹ تک رسائی حاصل کریں۔',
     studentCta: 'اسٹوڈنٹ ہب کھولیں',
     mapTitle: 'کیمپس نقشہ دیکھیں',
-    mapDesc: 'لائیو GPS سفر رہنمائی کے ساتھ انٹرایکٹو گوگل میپس اور AIOU کیمپس نقشہ فوری کھولیں۔',
+    mapDesc: 'لائیو GPS سفر رہنمائی کے ساتھ انٹرایکٹو گوگل میپس اور کیمپس نقشہ فوری کھولیں۔',
     mapCta: 'نقشہ کھولیں',
     adminEyebrow: 'یونیورسٹی سیکیورٹی اور انتظامیہ',
     adminTitle: 'انتظامی لاگ اِن',
@@ -369,9 +369,9 @@ export const STARTUP_COPY = {
 
 export const JOURNEY_COPY = {
   en: {
-    view3dMap: 'AIOU 3D Map',
-    viewGoogleMap: 'Google Maps (AIOU)',
-    viewSchematic: 'AIOU Campus Map',
+    view3dMap: 'Campus 3D Map',
+    viewGoogleMap: 'Google Maps (Campus)',
+    viewSchematic: 'Campus Map',
     startJourney: 'Start Navigation',
     stopJourney: 'End Navigation',
     pauseNavigation: 'Pause',
@@ -382,7 +382,7 @@ export const JOURNEY_COPY = {
     sameOriginWarning: 'Origin and destination are the same block. Select another destination first.',
     simulateGate1: 'Campus Walk Mode',
     usingLiveGps: 'Live GPS Tracking',
-    usingSimulatedGps: 'AIOU Guided Walk',
+    usingSimulatedGps: 'Campus Guided Walk',
     acquiringGps: 'Acquiring GPS position…',
     arrivedTitle: 'You have arrived at your destination',
     remaining: 'Remaining',
@@ -392,9 +392,9 @@ export const JOURNEY_COPY = {
     recenter: 'Re-center on me',
   },
   ur: {
-    view3dMap: 'AIOU تھری ڈی نقشہ',
-    viewGoogleMap: 'گوگل میپس (AIOU)',
-    viewSchematic: 'AIOU کیمپس نقشہ',
+    view3dMap: 'کیمپس تھری ڈی نقشہ',
+    viewGoogleMap: 'گوگل میپس (کیمپس)',
+    viewSchematic: 'کیمپس نقشہ',
     startJourney: 'نیویگیشن شروع کریں',
     stopJourney: 'نیویگیشن ختم کریں',
     pauseNavigation: 'روکیں',
@@ -405,7 +405,7 @@ export const JOURNEY_COPY = {
     sameOriginWarning: 'آغاز اور منزل ایک ہی عمارت ہے، براہ کرم مختلف منزل منتخب کریں۔',
     simulateGate1: 'کیمپس واک موڈ',
     usingLiveGps: 'لائیو GPS ٹریکنگ',
-    usingSimulatedGps: 'AIOU رہنمائی سفر',
+    usingSimulatedGps: 'کیمپس رہنمائی سفر',
     acquiringGps: 'آپ کی لوکیشن معلوم کی جا رہی ہے…',
     arrivedTitle: 'آپ اپنی منزل تک پہنچ چکے ہیں',
     remaining: 'باقی فاصلہ',

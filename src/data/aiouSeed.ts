@@ -5,7 +5,7 @@ import type {
   NavEdge,
   NavNode,
   TransportRoute,
-} from '../types/campus';
+} from '../types/campus.ts';
 
 export const DEFAULT_INSTITUTION_ID = 'aiou-h8-islamabad';
 
@@ -42,8 +42,8 @@ export const REPORT_CATEGORIES = [
 export const SEED_INSTITUTIONS: Institution[] = [
   {
     id: DEFAULT_INSTITUTION_ID,
-    name: 'Allama Iqbal Open University (AIOU)',
-    shortName: 'AIOU H-8',
+    name: 'University Campus',
+    shortName: 'Campus',
     location: 'Sector H-8, Ashfaq Ahmed Road',
     city: 'Islamabad',
     country: 'Pakistan',
@@ -53,9 +53,9 @@ export const SEED_INSTITUTIONS: Institution[] = [
     timezone: 'Asia/Karachi',
     emergencyPhone: '051-9057611',
     facilitationPhone: '051-111-112-468',
-    website: 'https://www.aiou.edu.pk',
+    website: 'https://campus.example.edu',
     notes:
-      'Primary pilot campus for AccessMate. All verified buildings, accessibility routes, transport shuttles, and digital gate QR checkpoints are configured for AIOU Sector H-8, Islamabad.',
+      'Primary pilot campus for AccessMate. All verified buildings, accessibility routes, transport shuttles, and digital gate QR checkpoints are configured for Campus Sector H-8, Islamabad.',
     createdAt: '2026-01-15T08:00:00.000Z',
   },
 ];
@@ -140,7 +140,7 @@ export const SEED_BUILDINGS: Building[] = [
     shortLabel: 'Gate 3 (Hostels)',
     category: 'gate',
     description:
-      'Western access point closest to Student Hostels, Faculty Guest House, and the AIOU Medical Center ambulance bay. Supports QR registration for residents’ guests and clinic visitors.',
+      'Western access point closest to Student Hostels, Faculty Guest House, and the Campus Medical Center ambulance bay. Supports QR registration for residents’ guests and clinic visitors.',
     floors: 1,
     hours: '06:00 – 22:00 (24h Medical Emergency Access)',
     contactExt: 'Ext. 103',
@@ -335,7 +335,7 @@ export const SEED_BUILDINGS: Building[] = [
     id: 'aiou-masjid',
     institution_id: DEFAULT_INSTITUTION_ID,
     code: 'MSJ',
-    name: 'Jamia Masjid AIOU',
+    name: 'Campus Jamia Masjid',
     shortLabel: 'Jamia Masjid',
     category: 'amenity',
     description:
@@ -561,8 +561,8 @@ export const SEED_BUILDINGS: Building[] = [
     id: 'aiou-auditorium',
     institution_id: DEFAULT_INSTITUTION_ID,
     code: 'AUD',
-    name: 'Allama Iqbal Auditorium',
-    shortLabel: 'Iqbal Auditorium',
+    name: 'Main Campus Auditorium',
+    shortLabel: 'Auditorium',
     category: 'academic',
     description:
       'Main university auditorium hosting national conferences, orientations, convocations, and accessible public lectures with reserved wheelchair bays.',
@@ -605,13 +605,14 @@ export const SEED_NAV_NODES: NavNode[] = [
 
   // Central Row south-edge door nodes (y = 360..362)
   { id: 'n-hostels', institution_id: DEFAULT_INSTITUTION_ID, label: 'Student Hostels & Guest House', x: 146, y: 362, kind: 'building' },
-  { id: 'n-masjid', institution_id: DEFAULT_INSTITUTION_ID, label: 'Jamia Masjid AIOU', x: 350, y: 362, kind: 'building' },
+  { id: 'n-masjid', institution_id: DEFAULT_INSTITUTION_ID, label: 'Campus Jamia Masjid', x: 350, y: 362, kind: 'building' },
+  { id: 'n-hostels', institution_id: DEFAULT_INSTITUTION_ID, label: 'Student Hostels & Guest House', x: 146, y: 362, kind: 'building' },
   { id: 'n-admin', institution_id: DEFAULT_INSTITUTION_ID, label: 'VC Secretariat & Admin Block', x: 555, y: 362, kind: 'building' },
   { id: 'n-cafeteria', institution_id: DEFAULT_INSTITUTION_ID, label: 'Main Cafeteria & Bank Enclave', x: 766, y: 360, kind: 'building' },
   { id: 'n-ict', institution_id: DEFAULT_INSTITUTION_ID, label: 'ICT & Examination Complex', x: 954, y: 362, kind: 'building' },
 
   // North Row south-edge door nodes (y = 184..185)
-  { id: 'n-auditorium', institution_id: DEFAULT_INSTITUTION_ID, label: 'Allama Iqbal Auditorium', x: 196, y: 184, kind: 'building' },
+  { id: 'n-auditorium', institution_id: DEFAULT_INSTITUTION_ID, label: 'Main Campus Auditorium', x: 196, y: 184, kind: 'building' },
   { id: 'n-edu', institution_id: DEFAULT_INSTITUTION_ID, label: 'Faculty of Education & Social Sciences', x: 404, y: 184, kind: 'building' },
   { id: 'n-library', institution_id: DEFAULT_INSTITUTION_ID, label: 'Central Library', x: 604, y: 185, kind: 'building' },
   { id: 'n-sciences', institution_id: DEFAULT_INSTITUTION_ID, label: 'Faculty of Sciences Block', x: 896, y: 184, kind: 'building' },
@@ -727,7 +728,7 @@ export const SEED_TRANSPORT: TransportRoute[] = [
     id: 'tr-aiou-s1',
     institution_id: DEFAULT_INSTITUTION_ID,
     code: 'S1',
-    name: 'AIOU H-8 Internal Accessible Shuttle Loop',
+    name: 'Campus Internal Accessible Shuttle Loop',
     kind: 'internal_shuttle',
     stops: [
       'Gate 1 — Main Entrance',
@@ -754,7 +755,7 @@ export const SEED_TRANSPORT: TransportRoute[] = [
     stops: [
       'Potohar Metro Bus Station (IJP / 9th Ave)',
       'H-8/2 Shifa Service Road',
-      'Gate 1 — Main Entrance (AIOU)',
+      'Gate 1 — Main Entrance (Campus)',
       'Gate 2 — Facilitation & ICT Gate',
     ],
     boardingBuildingId: 'aiou-gate-1',
@@ -771,7 +772,7 @@ export const SEED_TRANSPORT: TransportRoute[] = [
     code: 'P1',
     name: 'Islamabad Sectors Staff & Student Point',
     kind: 'city_point',
-    stops: ['G-11 Markaz', 'G-10/4', 'Karachi Company (G-9)', 'Zero Point', 'AIOU Gate 1'],
+    stops: ['G-11 Markaz', 'G-10/4', 'Karachi Company (G-9)', 'Zero Point', 'Campus Gate 1'],
     boardingBuildingId: 'aiou-gate-1',
     boardingLabel: 'Gate 1 Bus Bay A',
     frequency: 'Morning 07:10 · Return 15:45',
@@ -786,7 +787,7 @@ export const SEED_TRANSPORT: TransportRoute[] = [
     code: 'P2',
     name: 'Rawalpindi Faizabad & Saddar Point',
     kind: 'city_point',
-    stops: ['Saddar Metro Stand', 'Committee Chowk', '6th Road', 'Faizabad Interchange', 'AIOU Gate 2'],
+    stops: ['Saddar Metro Stand', 'Committee Chowk', '6th Road', 'Faizabad Interchange', 'Campus Gate 2'],
     boardingBuildingId: 'aiou-gate-2',
     boardingLabel: 'Gate 2 Bus Bay B',
     frequency: 'Morning 07:00 · Return 15:50',
@@ -1041,7 +1042,7 @@ export const SEED_WATCHLIST_RULES = [
     severity: 'advisory' as const,
     reason: 'Expired temporary contractor vehicle pass — verify work order at Gate 1 desk.',
     active: true,
-    createdBy: 'AIOU Security Office',
+    createdBy: 'Campus Security Office',
     minutesAgoCreated: 1440,
   },
 ];

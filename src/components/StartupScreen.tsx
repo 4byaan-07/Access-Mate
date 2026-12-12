@@ -41,18 +41,6 @@ export function StartupScreen({
       dir={isUr ? 'rtl' : 'ltr'}
       className="min-h-screen flex flex-col bg-[#F6F8F6] text-[#102019] relative"
     >
-      {/* Fixed very dim AIOU emblem watermark across the background */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden"
-      >
-        <img
-          src="/assets/aistudio/image_deee92d0.png"
-          alt=""
-          className="w-[min(65vw,560px)] h-auto opacity-[0.12] brightness-110 contrast-150 select-none mix-blend-multiply"
-        />
-      </div>
-
       {/* Clean top institutional strip with AccessMate icon */}
       <header className="relative z-10 border-b border-[#DDE3DF] bg-white/95">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -231,7 +219,7 @@ export function StartupScreen({
 
         {/* Subtle live campus metric strip */}
         <p className="text-xs font-mono tabular-nums text-[#5D6E65] flex flex-wrap items-center gap-x-5 gap-y-1">
-          <span>{mappedCount} mapped AIOU blocks</span>
+          <span>{mappedCount} mapped Campus blocks</span>
           <span aria-hidden="true">·</span>
           <span>{gateCount} QR entry/exit gates</span>
           <span aria-hidden="true">·</span>

@@ -1100,7 +1100,7 @@ export function DashboardInstitutionsTab({
             Tenant data isolation by institution_id
           </h3>
           <p className="text-xs text-[#54665D] mt-0.5">
-            Every collection filters strictly by <span className="font-mono">institution_id</span> so AIOU Sector H-8 records remain completely isolated when future universities are onboarded.
+            Every collection filters strictly by <span className="font-mono">institution_id</span> so Campus records remain completely isolated when future universities are onboarded.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -1110,7 +1110,7 @@ export function DashboardInstitutionsTab({
                 <th className="py-2.5 px-5">Partitioned Dataset</th>
                 <th className="py-2.5 px-4">Scope Key</th>
                 <th className="py-2.5 px-4">Purpose</th>
-                <th className="py-2.5 px-5 text-right">AIOU Records</th>
+                <th className="py-2.5 px-5 text-right">Campus Records</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EDF1EE] text-xs">
@@ -1140,12 +1140,12 @@ export function DashboardInstitutionsTab({
             Future campus expansion drafts
           </h3>
           <p className="text-xs text-[#54665D] mt-0.5">
-            Unconfigured drafts stay hidden from the public campus navigator and cannot share or mix records with AIOU.
+            Unconfigured drafts stay hidden from the public campus navigator and cannot share or mix records with the active Campus.
           </p>
         </div>
         {drafts.length === 0 ? (
           <p className="p-5 text-sm text-[#54665D]">
-            No other universities are configured at this stage. Allama Iqbal Open University (AIOU), Sector H-8, Islamabad is the sole live campus for pilot development and launch.
+            No other universities are configured at this stage. University Campus (Sector H-8, Islamabad) is the sole live campus for pilot development and launch.
           </p>
         ) : (
           <ul className="divide-y divide-[#EDF1EE]">
@@ -1823,7 +1823,7 @@ export function DashboardStaffTab({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="operator@aiou.edu.pk"
+              placeholder="operator@campus.edu.pk"
               className="w-full h-10 px-3 text-sm border border-[#CED7D1] rounded-lg"
             />
           </div>

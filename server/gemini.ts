@@ -1,4 +1,4 @@
-import type { AssistantResponsePayload, PublicCampusPayload, RoutingMode } from '../src/types/campus';
+import type { AssistantResponsePayload, PublicCampusPayload, RoutingMode } from '../src/types/campus.ts';
 
 const ALLOWED_MODES = new Set<RoutingMode>(['wheelchair', 'standard', 'visual', 'shaded']);
 
@@ -9,7 +9,7 @@ export async function askCampusAssistant(
   const apiKey = (process.env.GEMINI_API_KEY ?? '').trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     const err = new Error(
-      'AI assistant requires a Gemini API key configured in Settings > Secrets. Use the Route planner and Search tabs to explore AIOU Sector H-8 right away.',
+      'AI assistant requires a Gemini API key configured in Settings > Secrets. Use the Route planner and Search tabs to explore Campus right away.',
     ) as Error & { statusCode?: number };
     err.statusCode = 503;
     throw err;
@@ -86,7 +86,7 @@ Return valid JSON matching the requested schema. Include at most 3 valid buildin
         properties: {
           answer: {
             type: Type.STRING,
-            description: 'Clear 2-4 sentence plain-language answer grounded in the AIOU campus data.',
+            description: 'Clear 2-4 sentence plain-language answer grounded in the Campus data.',
           },
           recommendedBuildingIds: {
             type: Type.ARRAY,

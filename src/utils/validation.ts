@@ -1,4 +1,4 @@
-import type { ArrivalMode, DocumentType } from '../types/campus';
+import type { ArrivalMode, DocumentType } from '../types/campus.ts';
 
 const CNIC_PATTERN = /^\d{5}-\d{7}-\d$/;
 const PASSPORT_PATTERN = /^[A-Z0-9]{6,12}$/;

@@ -18,6 +18,43 @@ import type {
   WatchlistRulePublic,
   WatchlistSeverity,
 } from '../types/campus';
+import {
+  staticBootstrapAdminAccount,
+  staticCheckoutAdminGateEntry,
+  staticCheckoutGatePassByReceipt,
+  staticCreateAdminInstitutionDraft,
+  staticCreateAdminStaff,
+  staticCreateAdminWatchlistRule,
+  staticDeleteAdminWatchlistRule,
+  staticDownloadGateRegisterCsv,
+  staticFetchAdminEscortRequests,
+  staticFetchAdminGateEntries,
+  staticFetchAdminGateEntryPhotoBlob,
+  staticFetchAdminInstitutions,
+  staticFetchAdminOverview,
+  staticFetchAdminReports,
+  staticFetchAdminStaff,
+  staticFetchAdminWatchlist,
+  staticFetchAuthStatus,
+  staticFetchGatePassByReceipt,
+  staticFetchPublicCampus,
+  staticLoginAdminAccount,
+  staticLogoutAdminAccount,
+  staticPatchAdminEscortRequest,
+  staticPatchAdminReport,
+  staticPatchAdminStaffStatus,
+  staticPatchAdminWatchlistRule,
+  staticQueryCampusAssistant,
+  staticRemoveAdminBuilding,
+  staticRemoveAdminInstitutionDraft,
+  staticRemoveAdminTransport,
+  staticRevealAdminGateEntryDocument,
+  staticSaveAdminBuilding,
+  staticSaveAdminTransport,
+  staticSubmitAccessibilityReport,
+  staticSubmitEscortRequest,
+  staticSubmitGateEntry,
+} from './staticFallbackApi';
 
 export class ApiError extends Error {
   status: number;
@@ -27,6 +64,49 @@ export class ApiError extends Error {
     super(message);
     this.status = status;
     this.fieldErrors = fieldErrors;
+  }
+}
+
+class StaticHostUnavailableError extends Error {
+  constructor() {
+    super('Backend API unavailable on static host.');
+  }
+}
+
+let staticHostDetected = false;
+
+async function withStaticFallback<T>(
+  apiCall: () => Promise<T>,
+  fallbackCall: () => Promise<T>,
+): Promise<T> {
+  if (staticHostDetected) {
+    try {
+      return await fallbackCall();
+    } catch (err) {
+      if (err instanceof Error && 'status' in err) {
+        const typed = err as Error & { status: number; fieldErrors?: Record<string, string> };
+        throw new ApiError(typed.message, typed.status, typed.fieldErrors);
+      }
+      throw err;
+    }
+  }
+
+  try {
+    return await apiCall();
+  } catch (err) {
+    if (err instanceof StaticHostUnavailableError) {
+      staticHostDetected = true;
+      try {
+        return await fallbackCall();
+      } catch (fbErr) {
+        if (fbErr instanceof Error && 'status' in fbErr) {
+          const typed = fbErr as Error & { status: number; fieldErrors?: Record<string, string> };
+          throw new ApiError(typed.message, typed.status, typed.fieldErrors);
+        }
+        throw fbErr;
+      }
+    }
+    throw err;
   }
 }
 
@@ -43,13 +123,32 @@ async function requestJson<T>(
     headers.set('Authorization', `Bearer ${authToken}`);
   }
 
-  const response = await fetch(url, { ...options, headers });
+  let response: Response;
+  try {
+    response = await fetch(url, { ...options, headers });
+  } catch {
+    throw new StaticHostUnavailableError();
+  }
+
+  const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
   const text = await response.text();
+
+  // Static hosts (e.g. Netlify SPA rewrite) return text/html for /api/* instead of JSON.
+  if (
+    contentType.includes('text/html') ||
+    (text.trimStart().startsWith('<') && !contentType.includes('application/json'))
+  ) {
+    throw new StaticHostUnavailableError();
+  }
+
   let data: Record<string, unknown> = {};
   if (text) {
     try {
       data = JSON.parse(text) as Record<string, unknown>;
     } catch {
+      if (!contentType.includes('application/json')) {
+        throw new StaticHostUnavailableError();
+      }
       data = { error: text };
     }
   }
@@ -68,7 +167,10 @@ async function requestJson<T>(
 
 export function fetchPublicCampus(institutionId: string): Promise<PublicCampusPayload> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson<PublicCampusPayload>(`/api/campus?${params.toString()}`);
+  return withStaticFallback(
+    () => requestJson<PublicCampusPayload>(`/api/campus?${params.toString()}`),
+    () => staticFetchPublicCampus(institutionId),
+  );
 }
 
 export function submitAccessibilityReport(payload: {
@@ -82,10 +184,14 @@ export function submitAccessibilityReport(payload: {
   description: string;
   reporterRole: 'Student' | 'Visitor' | 'Faculty' | 'Staff';
 }): Promise<{ report: AccessibilityReport }> {
-  return requestJson('/api/reports', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson('/api/reports', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    () => staticSubmitAccessibilityReport(payload),
+  );
 }
 
 export function submitGateEntry(payload: {
@@ -105,10 +211,14 @@ export function submitGateEntry(payload: {
   vehicleColor: string;
   idPhotoDataUrl: string;
 }): Promise<GatePassReceipt> {
-  return requestJson<GatePassReceipt>('/api/gate-entries', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson<GatePassReceipt>('/api/gate-entries', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    () => staticSubmitGateEntry(payload),
+  );
 }
 
 export function fetchGatePassByReceipt(
@@ -116,7 +226,10 @@ export function fetchGatePassByReceipt(
   receiptToken: string,
 ): Promise<Omit<GatePassReceipt, 'receiptToken'>> {
   const params = new URLSearchParams({ token: receiptToken });
-  return requestJson(`/api/gate-entries/pass/${encodeURIComponent(passCode)}?${params.toString()}`);
+  return withStaticFallback(
+    () => requestJson(`/api/gate-entries/pass/${encodeURIComponent(passCode)}?${params.toString()}`),
+    () => staticFetchGatePassByReceipt(passCode, receiptToken),
+  );
 }
 
 export function checkoutGatePassByReceipt(
@@ -124,12 +237,13 @@ export function checkoutGatePassByReceipt(
   receiptToken: string,
   checkedOutBy = 'Visitor QR Checkout',
 ): Promise<Omit<GatePassReceipt, 'receiptToken'> & { alreadyCheckedOut?: boolean }> {
-  return requestJson(
-    `/api/gate-entries/pass/${encodeURIComponent(passCode)}/checkout`,
-    {
-      method: 'POST',
-      body: JSON.stringify({ token: receiptToken, checkedOutBy }),
-    },
+  return withStaticFallback(
+    () =>
+      requestJson(`/api/gate-entries/pass/${encodeURIComponent(passCode)}/checkout`, {
+        method: 'POST',
+        body: JSON.stringify({ token: receiptToken, checkedOutBy }),
+      }),
+    () => staticCheckoutGatePassByReceipt(passCode, receiptToken, checkedOutBy),
   );
 }
 
@@ -137,14 +251,21 @@ export function queryCampusAssistant(
   institutionId: string,
   question: string,
 ): Promise<AssistantResponsePayload> {
-  return requestJson<AssistantResponsePayload>('/api/assistant', {
-    method: 'POST',
-    body: JSON.stringify({ institution_id: institutionId, question }),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson<AssistantResponsePayload>('/api/assistant', {
+        method: 'POST',
+        body: JSON.stringify({ institution_id: institutionId, question }),
+      }),
+    () => staticQueryCampusAssistant(institutionId, question),
+  );
 }
 
 export function fetchAuthStatus(): Promise<AuthStatusPayload> {
-  return requestJson<AuthStatusPayload>('/api/auth/status');
+  return withStaticFallback(
+    () => requestJson<AuthStatusPayload>('/api/auth/status'),
+    () => staticFetchAuthStatus(),
+  );
 }
 
 export function bootstrapAdminAccount(payload: {
@@ -152,24 +273,35 @@ export function bootstrapAdminAccount(payload: {
   email: string;
   password: string;
 }): Promise<{ token: string; user: AdminUser }> {
-  return requestJson('/api/auth/bootstrap', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson('/api/auth/bootstrap', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    () => staticBootstrapAdminAccount(payload),
+  );
 }
 
 export function loginAdminAccount(payload: {
   email: string;
   password: string;
 }): Promise<{ token: string; user: AdminUser }> {
-  return requestJson('/api/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    () => staticLoginAdminAccount(payload),
+  );
 }
 
 export function logoutAdminAccount(token: string): Promise<{ ok: boolean }> {
-  return requestJson('/api/auth/logout', { method: 'POST' }, token);
+  return withStaticFallback(
+    () => requestJson('/api/auth/logout', { method: 'POST' }, token),
+    () => staticLogoutAdminAccount(token),
+  );
 }
 
 export function fetchAdminOverview(
@@ -177,7 +309,10 @@ export function fetchAdminOverview(
   token: string,
 ): Promise<DashboardOverviewPayload> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(`/api/admin/overview?${params.toString()}`, {}, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/overview?${params.toString()}`, {}, token),
+    () => staticFetchAdminOverview(institutionId, token),
+  );
 }
 
 export function fetchAdminGateEntries(
@@ -185,7 +320,10 @@ export function fetchAdminGateEntries(
   token: string,
 ): Promise<{ entries: GateEntryPublic[] }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(`/api/admin/gate-entries?${params.toString()}`, {}, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/gate-entries?${params.toString()}`, {}, token),
+    () => staticFetchAdminGateEntries(institutionId, token),
+  );
 }
 
 export async function fetchAdminGateEntryPhotoBlob(
@@ -193,15 +331,30 @@ export async function fetchAdminGateEntryPhotoBlob(
   entryId: string,
   token: string,
 ): Promise<string> {
-  const params = new URLSearchParams({ institution_id: institutionId });
-  const response = await fetch(`/api/admin/gate-entries/${encodeURIComponent(entryId)}/photo?${params.toString()}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!response.ok) {
-    throw new ApiError('Unable to load visitor ID image.', response.status);
-  }
-  const blob = await response.blob();
-  return URL.createObjectURL(blob);
+  return withStaticFallback(
+    async () => {
+      const params = new URLSearchParams({ institution_id: institutionId });
+      let response: Response;
+      try {
+        response = await fetch(
+          `/api/admin/gate-entries/${encodeURIComponent(entryId)}/photo?${params.toString()}`,
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+      } catch {
+        throw new StaticHostUnavailableError();
+      }
+      const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+      if (contentType.includes('text/html')) {
+        throw new StaticHostUnavailableError();
+      }
+      if (!response.ok) {
+        throw new ApiError('Unable to load visitor ID image.', response.status);
+      }
+      const blob = await response.blob();
+      return URL.createObjectURL(blob);
+    },
+    () => staticFetchAdminGateEntryPhotoBlob(institutionId, entryId, token),
+  );
 }
 
 export function revealAdminGateEntryDocument(
@@ -209,10 +362,14 @@ export function revealAdminGateEntryDocument(
   entryId: string,
   token: string,
 ): Promise<{ documentNumber: string; documentType: 'cnic' | 'passport'; lastRevealedAt: string }> {
-  return requestJson(
-    `/api/admin/gate-entries/${encodeURIComponent(entryId)}/reveal`,
-    { method: 'POST', body: JSON.stringify({ institution_id: institutionId }) },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/gate-entries/${encodeURIComponent(entryId)}/reveal`,
+        { method: 'POST', body: JSON.stringify({ institution_id: institutionId }) },
+        token,
+      ),
+    () => staticRevealAdminGateEntryDocument(institutionId, entryId, token),
   );
 }
 
@@ -221,30 +378,48 @@ export function checkoutAdminGateEntry(
   entryId: string,
   token: string,
 ): Promise<{ entry: GateEntryPublic }> {
-  return requestJson(
-    `/api/admin/gate-entries/${encodeURIComponent(entryId)}/checkout`,
-    { method: 'POST', body: JSON.stringify({ institution_id: institutionId }) },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/gate-entries/${encodeURIComponent(entryId)}/checkout`,
+        { method: 'POST', body: JSON.stringify({ institution_id: institutionId }) },
+        token,
+      ),
+    () => staticCheckoutAdminGateEntry(institutionId, entryId, token),
   );
 }
 
 export async function downloadGateRegisterCsv(institutionId: string, token: string): Promise<void> {
-  const params = new URLSearchParams({ institution_id: institutionId });
-  const response = await fetch(`/api/admin/gate-entries/export?${params.toString()}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!response.ok) {
-    throw new ApiError('Failed to export gate register.', response.status);
-  }
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = objectUrl;
-  anchor.download = `${institutionId}-gate-register.csv`;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(objectUrl);
+  return withStaticFallback(
+    async () => {
+      const params = new URLSearchParams({ institution_id: institutionId });
+      let response: Response;
+      try {
+        response = await fetch(`/api/admin/gate-entries/export?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch {
+        throw new StaticHostUnavailableError();
+      }
+      const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+      if (contentType.includes('text/html')) {
+        throw new StaticHostUnavailableError();
+      }
+      if (!response.ok) {
+        throw new ApiError('Failed to export gate register.', response.status);
+      }
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `${institutionId}-gate-register.csv`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(objectUrl);
+    },
+    () => staticDownloadGateRegisterCsv(institutionId, token),
+  );
 }
 
 export function saveAdminBuilding(
@@ -256,13 +431,17 @@ export function saveAdminBuilding(
   const url = existingId
     ? `/api/admin/buildings/${encodeURIComponent(existingId)}`
     : '/api/admin/buildings';
-  return requestJson(
-    url,
-    {
-      method: existingId ? 'PUT' : 'POST',
-      body: JSON.stringify({ ...building, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        url,
+        {
+          method: existingId ? 'PUT' : 'POST',
+          body: JSON.stringify({ ...building, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticSaveAdminBuilding(institutionId, building, token, existingId),
   );
 }
 
@@ -272,10 +451,14 @@ export function removeAdminBuilding(
   token: string,
 ): Promise<{ ok: boolean }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(
-    `/api/admin/buildings/${encodeURIComponent(buildingId)}?${params.toString()}`,
-    { method: 'DELETE' },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/buildings/${encodeURIComponent(buildingId)}?${params.toString()}`,
+        { method: 'DELETE' },
+        token,
+      ),
+    () => staticRemoveAdminBuilding(institutionId, buildingId, token),
   );
 }
 
@@ -284,7 +467,10 @@ export function fetchAdminReports(
   token: string,
 ): Promise<{ reports: AccessibilityReport[] }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(`/api/admin/reports?${params.toString()}`, {}, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/reports?${params.toString()}`, {}, token),
+    () => staticFetchAdminReports(institutionId, token),
+  );
 }
 
 export function patchAdminReport(
@@ -293,13 +479,17 @@ export function patchAdminReport(
   patch: Partial<Pick<AccessibilityReport, 'status' | 'adminNote' | 'blocksStepFree' | 'severity'>>,
   token: string,
 ): Promise<{ report: AccessibilityReport }> {
-  return requestJson(
-    `/api/admin/reports/${encodeURIComponent(reportId)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify({ ...patch, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/reports/${encodeURIComponent(reportId)}`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ ...patch, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticPatchAdminReport(institutionId, reportId, patch, token),
   );
 }
 
@@ -312,13 +502,17 @@ export function saveAdminTransport(
   const url = existingId
     ? `/api/admin/transport/${encodeURIComponent(existingId)}`
     : '/api/admin/transport';
-  return requestJson(
-    url,
-    {
-      method: existingId ? 'PUT' : 'POST',
-      body: JSON.stringify({ ...route, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        url,
+        {
+          method: existingId ? 'PUT' : 'POST',
+          body: JSON.stringify({ ...route, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticSaveAdminTransport(institutionId, route, token, existingId),
   );
 }
 
@@ -328,15 +522,22 @@ export function removeAdminTransport(
   token: string,
 ): Promise<{ ok: boolean }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(
-    `/api/admin/transport/${encodeURIComponent(routeId)}?${params.toString()}`,
-    { method: 'DELETE' },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/transport/${encodeURIComponent(routeId)}?${params.toString()}`,
+        { method: 'DELETE' },
+        token,
+      ),
+    () => staticRemoveAdminTransport(institutionId, routeId, token),
   );
 }
 
 export function fetchAdminInstitutions(token: string): Promise<{ institutions: Institution[] }> {
-  return requestJson('/api/admin/institutions', {}, token);
+  return withStaticFallback(
+    () => requestJson('/api/admin/institutions', {}, token),
+    () => staticFetchAdminInstitutions(token),
+  );
 }
 
 export function createAdminInstitutionDraft(
@@ -350,15 +551,22 @@ export function createAdminInstitutionDraft(
   },
   token: string,
 ): Promise<{ institution: Institution }> {
-  return requestJson(
-    '/api/admin/institutions/draft',
-    { method: 'POST', body: JSON.stringify(payload) },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        '/api/admin/institutions/draft',
+        { method: 'POST', body: JSON.stringify(payload) },
+        token,
+      ),
+    () => staticCreateAdminInstitutionDraft(payload, token),
   );
 }
 
 export function removeAdminInstitutionDraft(id: string, token: string): Promise<{ ok: boolean }> {
-  return requestJson(`/api/admin/institutions/draft/${encodeURIComponent(id)}`, { method: 'DELETE' }, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/institutions/draft/${encodeURIComponent(id)}`, { method: 'DELETE' }, token),
+    () => staticRemoveAdminInstitutionDraft(id, token),
+  );
 }
 
 export function submitEscortRequest(payload: {
@@ -370,10 +578,14 @@ export function submitEscortRequest(payload: {
   assistanceType: EscortAssistanceType;
   notes: string;
 }): Promise<{ request: EscortRequest }> {
-  return requestJson('/api/escort-requests', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
+  return withStaticFallback(
+    () =>
+      requestJson('/api/escort-requests', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }),
+    () => staticSubmitEscortRequest(payload),
+  );
 }
 
 export function fetchAdminEscortRequests(
@@ -381,7 +593,10 @@ export function fetchAdminEscortRequests(
   token: string,
 ): Promise<{ requests: EscortRequest[] }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(`/api/admin/escort-requests?${params.toString()}`, {}, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/escort-requests?${params.toString()}`, {}, token),
+    () => staticFetchAdminEscortRequests(institutionId, token),
+  );
 }
 
 export function patchAdminEscortRequest(
@@ -390,13 +605,17 @@ export function patchAdminEscortRequest(
   patch: Partial<Pick<EscortRequest, 'status' | 'assignedUnit' | 'staffNote'>>,
   token: string,
 ): Promise<{ request: EscortRequest }> {
-  return requestJson(
-    `/api/admin/escort-requests/${encodeURIComponent(escortId)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify({ ...patch, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/escort-requests/${encodeURIComponent(escortId)}`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ ...patch, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticPatchAdminEscortRequest(institutionId, escortId, patch, token),
   );
 }
 
@@ -405,7 +624,10 @@ export function fetchAdminWatchlist(
   token: string,
 ): Promise<{ rules: WatchlistRulePublic[] }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(`/api/admin/watchlist?${params.toString()}`, {}, token);
+  return withStaticFallback(
+    () => requestJson(`/api/admin/watchlist?${params.toString()}`, {}, token),
+    () => staticFetchAdminWatchlist(institutionId, token),
+  );
 }
 
 export function createAdminWatchlistRule(
@@ -418,13 +640,17 @@ export function createAdminWatchlistRule(
   },
   token: string,
 ): Promise<{ rule: WatchlistRulePublic }> {
-  return requestJson(
-    '/api/admin/watchlist',
-    {
-      method: 'POST',
-      body: JSON.stringify({ ...payload, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        '/api/admin/watchlist',
+        {
+          method: 'POST',
+          body: JSON.stringify({ ...payload, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticCreateAdminWatchlistRule(institutionId, payload, token),
   );
 }
 
@@ -434,13 +660,17 @@ export function patchAdminWatchlistRule(
   active: boolean,
   token: string,
 ): Promise<{ rule: WatchlistRulePublic }> {
-  return requestJson(
-    `/api/admin/watchlist/${encodeURIComponent(ruleId)}`,
-    {
-      method: 'PATCH',
-      body: JSON.stringify({ active, institution_id: institutionId }),
-    },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/watchlist/${encodeURIComponent(ruleId)}`,
+        {
+          method: 'PATCH',
+          body: JSON.stringify({ active, institution_id: institutionId }),
+        },
+        token,
+      ),
+    () => staticPatchAdminWatchlistRule(institutionId, ruleId, active, token),
   );
 }
 
@@ -450,25 +680,36 @@ export function deleteAdminWatchlistRule(
   token: string,
 ): Promise<{ ok: boolean }> {
   const params = new URLSearchParams({ institution_id: institutionId });
-  return requestJson(
-    `/api/admin/watchlist/${encodeURIComponent(ruleId)}?${params.toString()}`,
-    { method: 'DELETE' },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/watchlist/${encodeURIComponent(ruleId)}?${params.toString()}`,
+        { method: 'DELETE' },
+        token,
+      ),
+    () => staticDeleteAdminWatchlistRule(institutionId, ruleId, token),
   );
 }
 
 export function fetchAdminStaff(token: string): Promise<{ staff: StaffAccountPublic[] }> {
-  return requestJson('/api/admin/staff', {}, token);
+  return withStaticFallback(
+    () => requestJson('/api/admin/staff', {}, token),
+    () => staticFetchAdminStaff(token),
+  );
 }
 
 export function createAdminStaff(
   payload: { name: string; email: string; role: StaffRole; password: string },
   token: string,
 ): Promise<{ staff: StaffAccountPublic }> {
-  return requestJson(
-    '/api/admin/staff',
-    { method: 'POST', body: JSON.stringify(payload) },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        '/api/admin/staff',
+        { method: 'POST', body: JSON.stringify(payload) },
+        token,
+      ),
+    () => staticCreateAdminStaff(payload, token),
   );
 }
 
@@ -477,9 +718,13 @@ export function patchAdminStaffStatus(
   active: boolean,
   token: string,
 ): Promise<{ staff: StaffAccountPublic }> {
-  return requestJson(
-    `/api/admin/staff/${encodeURIComponent(staffId)}`,
-    { method: 'PATCH', body: JSON.stringify({ active }) },
-    token,
+  return withStaticFallback(
+    () =>
+      requestJson(
+        `/api/admin/staff/${encodeURIComponent(staffId)}`,
+        { method: 'PATCH', body: JSON.stringify({ active }) },
+        token,
+      ),
+    () => staticPatchAdminStaffStatus(staffId, active, token),
   );
 }

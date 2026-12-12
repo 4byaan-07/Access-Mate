@@ -212,7 +212,7 @@ export function TopBar({
               AccessMate
             </span>
             <span className="hidden sm:block text-[10px] font-mono uppercase tracking-wider text-[#54665D]">
-              AIOU H-8
+              Campus
             </span>
           </span>
         </button>

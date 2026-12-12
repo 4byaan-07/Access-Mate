@@ -326,7 +326,7 @@ export function findCampusRoute({
     warnings: [],
     reason:
       mode === 'wheelchair'
-        ? 'No uninterrupted step-free route is currently open between these locations. Check active barrier reports or contact the AIOU Facilitation Desk.'
+        ? 'No uninterrupted step-free route is currently open between these locations. Check active barrier reports or contact the Campus Facilitation Desk.'
         : 'No walkable route connects the selected campus points.',
   };
 }

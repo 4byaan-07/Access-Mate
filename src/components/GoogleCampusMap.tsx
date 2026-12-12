@@ -141,7 +141,7 @@ function CampusGroundingBridge({
           anchorFetchedRef.current = true;
           notifyQuotaExceededIfNeeded(err);
           onErrorRef.current(
-            'Unable to resolve AIOU Sector H-8 location from Google Places right now.',
+            'Unable to resolve Campus Sector H-8 location from Google Places right now.',
           );
         })
         .finally(() => {
@@ -692,7 +692,7 @@ function InnerGoogleCampusMap({
     lastSpokenStepRef.current = -1;
 
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      startSimulatedWalk('Device GPS is unavailable here — running AIOU Guided Walk along your route.');
+      startSimulatedWalk('Device GPS is unavailable here — running Campus Guided Walk along your route.');
       return;
     }
 
@@ -701,8 +701,8 @@ function InnerGoogleCampusMap({
         const pt = { lat: pos.coords.latitude, lng: pos.coords.longitude };
 
         if (campusAnchor && haversineMeters(pt, campusAnchor) > 1200) {
-          // Outside AIOU H-8 -> seamlessly switch to campus walk guidance instead of failing
-          startSimulatedWalk('Live GPS is outside AIOU Sector H-8 — running AIOU Guided Walk inside campus.');
+          // Outside Campus H-8 -> seamlessly switch to campus walk guidance instead of failing
+          startSimulatedWalk('Live GPS is outside Campus grounds — running Campus Guided Walk inside campus.');
           return;
         }
 
@@ -717,7 +717,7 @@ function InnerGoogleCampusMap({
         }
       },
       () => {
-        startSimulatedWalk('Location permission unavailable — running AIOU Guided Walk along your route.');
+        startSimulatedWalk('Location permission unavailable — running Campus Guided Walk along your route.');
       },
       {
         enableHighAccuracy: true,
@@ -991,7 +991,7 @@ function InnerGoogleCampusMap({
           loadingStatus !== APILoadingStatus.AUTH_FAILURE && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#F6F8F6]/90 text-sm text-[#4D6056] gap-2 pointer-events-none">
               <Navigation className="w-5 h-5 text-[#0B5D3B]" aria-hidden="true" />
-              <span>Resolving AIOU Sector H-8 campus boundary…</span>
+              <span>Resolving Campus boundary…</span>
             </div>
           )}
 
@@ -1002,7 +1002,7 @@ function InnerGoogleCampusMap({
               Live Google Maps failed to initialize
             </p>
             <p className="text-xs text-[#4D6056] max-w-md">
-              Switch to the 2D AIOU Campus Plan for uninterrupted step-free turn-by-turn navigation.
+              Switch to the 2D Campus Plan for uninterrupted step-free turn-by-turn navigation.
             </p>
             <button
               type="button"
@@ -1158,7 +1158,7 @@ export function GoogleCampusMap(props: GoogleCampusMapProps) {
           Google Maps key not configured
         </p>
         <p className="text-sm text-[#4D6056] max-w-md">
-          Switch to the 2D AIOU Campus Plan for offline step-free turn-by-turn navigation inside AIOU Sector H-8.
+          Switch to the 2D Campus Plan for offline step-free turn-by-turn navigation inside Campus.
         </p>
         <button
           type="button"

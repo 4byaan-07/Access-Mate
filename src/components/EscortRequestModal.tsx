@@ -165,8 +165,8 @@ export function EscortRequestModal({
               </h2>
               <p className="mt-0.5 text-xs text-[#54665D]">
                 {isUr
-                  ? 'علامہ اقبال اوپن یونیورسٹی سیکٹر H-8 سہولت و سیکیورٹی ڈیسک'
-                  : 'Dispatched directly to AIOU Sector H-8 Gate Control & Facilitation Unit.'}
+                  ? 'کیمپس سیکٹر H-8 سہولت و سیکیورٹی ڈیسک'
+                  : 'Dispatched directly to Campus Gate Control & Facilitation Unit.'}
               </p>
             </div>
           </div>
@@ -198,7 +198,7 @@ export function EscortRequestModal({
             <div className="rounded-lg border border-[#DDE4DF] bg-[#FAFBF9] p-3.5 text-xs text-[#374A41] space-y-1.5">
               <p className="font-semibold text-[#0F1F18] inline-flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-[#0B5D3B]" aria-hidden="true" />
-                {isUr ? 'فوری رابطہ نمبرز (AIOU H-8)' : 'AIOU H-8 Direct Assistance Numbers'}
+                {isUr ? 'فوری رابطہ نمبرز (کیمپس)' : 'Campus Direct Assistance Numbers'}
               </p>
               <p className="font-mono tabular-nums">
                 {isUr ? 'سہولت ڈیسک:' : 'Facilitation Desk:'} {facilitationPhone} ·{' '}

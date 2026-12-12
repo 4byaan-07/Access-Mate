@@ -12,7 +12,7 @@ import {
   SEED_REPORTS,
   SEED_TRANSPORT,
   SEED_WATCHLIST_RULES,
-} from '../src/data/aiouSeed';
+} from '../src/data/aiouSeed.ts';
 import type {
   AccessibilityReport,
   AdminUser,
@@ -32,7 +32,7 @@ import type {
   WatchlistMatchType,
   WatchlistRulePublic,
   WatchlistSeverity,
-} from '../src/types/campus';
+} from '../src/types/campus.ts';
 import {
   filterByInstitution,
   formatCnic,
@@ -44,7 +44,7 @@ import {
   maskDocumentNumber,
   maskWatchlistPattern,
   normalizeWatchlistKey,
-} from '../src/utils/validation';
+} from '../src/utils/validation.ts';
 
 export interface StoredGateEntry {
   id: string;
@@ -256,9 +256,47 @@ function loadDb(): DatabaseSchema {
             createdAt: parsed.adminCredential.createdAt,
           });
         }
+        const institutions = parsed.institutions.map((inst) =>
+          inst.id === DEFAULT_INSTITUTION_ID && inst.shortName === 'AIOU H-8'
+            ? { ...inst, ...defaults.institutions[0] }
+            : inst,
+        );
+        const buildings = parsed.buildings.map((b) => {
+          if (b.id === 'aiou-masjid' && b.name === 'Jamia Masjid AIOU') {
+            return { ...b, name: 'Campus Jamia Masjid' };
+          }
+          if (b.id === 'aiou-auditorium' && b.name === 'Allama Iqbal Auditorium') {
+            return { ...b, name: 'Main Campus Auditorium', shortLabel: 'Auditorium' };
+          }
+          if (b.id === 'aiou-gate-3' && b.description.includes('AIOU Medical Center')) {
+            return { ...b, description: b.description.replace('AIOU Medical Center', 'Campus Medical Center') };
+          }
+          return b;
+        });
+        const navNodes = Array.isArray(parsed.navNodes)
+          ? parsed.navNodes.map((n) => {
+              if (n.id === 'n-masjid' && n.label === 'Jamia Masjid AIOU') return { ...n, label: 'Campus Jamia Masjid' };
+              if (n.id === 'n-auditorium' && n.label === 'Allama Iqbal Auditorium') {
+                return { ...n, label: 'Main Campus Auditorium' };
+              }
+              return n;
+            })
+          : defaults.navNodes;
+        const transport = Array.isArray(parsed.transport)
+          ? parsed.transport.map((tr) => ({
+              ...tr,
+              name: tr.name.replace('AIOU H-8 Internal', 'Campus Internal'),
+              stops: tr.stops.map((s) => s.replace('(AIOU)', '(Campus)').replace('AIOU Gate', 'Campus Gate')),
+            }))
+          : defaults.transport;
+
         return {
           ...defaults,
           ...parsed,
+          institutions,
+          buildings,
+          navNodes,
+          transport,
           staffAccounts,
           nextEscortSeq: typeof parsed.nextEscortSeq === 'number' ? parsed.nextEscortSeq : defaults.nextEscortSeq,
           escortRequests: Array.isArray(parsed.escortRequests) ? parsed.escortRequests : defaults.escortRequests,
@@ -404,7 +442,7 @@ export function authenticateAdmin(email: string, password: string): { token: str
       if (constantTimeStringMatch(normalizedEmail, envAdminEmail) && constantTimeStringMatch(password, envPass)) {
         const user: AdminUser = {
           id: 'env-admin',
-          name: db.adminCredential?.name ?? 'AIOU Campus Admin',
+          name: db.adminCredential?.name ?? 'Campus Admin',
           email: envAdminEmail,
           role: 'Campus Administrator',
         };
@@ -420,8 +458,8 @@ export function authenticateAdmin(email: string, password: string): { token: str
     }
     const user: AdminUser = {
       id: 'env-admin',
-      name: db.adminCredential?.name ?? 'AIOU Campus Admin',
-      email: db.adminCredential?.email ?? 'admin@aiou.edu.pk',
+      name: db.adminCredential?.name ?? 'Campus Admin',
+      email: db.adminCredential?.email ?? 'admin@campus.edu.pk',
       role: 'Campus Administrator',
     };
     return { token: issueSession(user), user };
@@ -885,7 +923,7 @@ export function createEscortRequest(
     (b) => b.id === input.destinationBuildingId && b.institution_id === institution.id,
   );
   if (!pickup || !destination) {
-    return { error: 'Select valid AIOU pickup and destination locations.', status: 400 };
+    return { error: 'Select valid Campus pickup and destination locations.', status: 400 };
   }
 
   const seq = db.nextEscortSeq++;
@@ -1342,7 +1380,7 @@ export function createInstitutionDraft(input: {
     facilitationPhone: '',
     website: '',
     notes:
-      'Reserved tenant placeholder for future onboarding. No campus map, routes, or gate data have been published; AIOU Sector H-8 remains isolated as the active pilot.',
+      'Reserved tenant placeholder for future onboarding. No campus map, routes, or gate data have been published; Campus Sector H-8 remains isolated as the active pilot.',
     createdAt: new Date().toISOString(),
   };
   db.institutions.push(draft);

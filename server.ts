@@ -3,7 +3,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { DEFAULT_INSTITUTION_ID, REPORT_CATEGORIES } from './src/data/aiouSeed';
+import { DEFAULT_INSTITUTION_ID, REPORT_CATEGORIES } from './src/data/aiouSeed.ts';
 import type {
   AdminUser,
   BuildingCategory,
@@ -17,16 +17,16 @@ import type {
   TransportStatus,
   WatchlistMatchType,
   WatchlistSeverity,
-} from './src/types/campus';
+} from './src/types/campus.ts';
 import {
   escapeCsvCell,
   isValidInstitutionSlug,
   parseDataUrlImage,
   validateEscortRequestInput,
   validateGateEntryInput,
-} from './src/utils/validation';
-import { askCampusAssistant } from './server/gemini';
-import { logServerEvent } from './server/logger';
+} from './src/utils/validation.ts';
+import { askCampusAssistant } from './server/gemini.ts';
+import { logServerEvent } from './server/logger.ts';
 import {
   authenticateAdmin,
   bootstrapAdmin,
@@ -64,7 +64,7 @@ import {
   upsertBuildingAdmin,
   upsertTransportAdmin,
   verifySessionToken,
-} from './server/store';
+} from './server/store.ts';
 
 interface AuthenticatedRequest extends Request {
   staffUser?: AdminUser;
@@ -155,7 +155,7 @@ async function startServer(): Promise<void> {
     const payload = getPublicCampusPayload(institutionId);
     if (!payload) {
       res.status(404).json({
-        error: 'The requested university is not yet configured in AccessMate. Allama Iqbal Open University (AIOU), Sector H-8 is the active pilot campus.',
+        error: 'The requested university is not yet configured in AccessMate. University Campus (Sector H-8) is the active pilot campus.',
       });
       return;
     }

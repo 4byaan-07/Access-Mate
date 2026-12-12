@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AccessMate — Complete Technical, Theoretical, API & Pitch Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+      @bottom-right {
+        content: "AccessMate Technical & Pitch Dossier · Page " counter(page) " of " counter(pages);
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 8.5pt;
+        color: #5a6b62;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f1f18;
+      line-height: 1.48;
+      font-size: 9.8pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .cover {
+      border: 1.5px solid #0b5d3b;
+      border-top: 8px solid #0b5d3b;
+      border-radius: 10px;
+      padding: 28px 30px;
+      background: linear-gradient(160deg, #f7fbf8 0%, #ffffff 65%);
+      margin-bottom: 22px;
+      page-break-after: always;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0b5d3b;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+    h1.doc-title {
+      font-size: 23pt;
+      line-height: 1.15;
+      color: #092117;
+      margin: 0 0 10px 0;
+      font-weight: 800;
+    }
+    .subtitle {
+      font-size: 11pt;
+      color: #364b41;
+      margin: 0 0 20px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 20px 0;
+    }
+    .meta-card {
+      border: 1px solid #d4dfd7;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .meta-card .label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #54665d;
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+    .meta-card .value {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f1f18;
+    }
+    .toc-box {
+      border-top: 1px solid #d4dfd7;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .toc-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 10.5pt;
+      color: #0b5d3b;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      font-size: 9pt;
+      color: #21352c;
+    }
+    h2 {
+      font-size: 14.5pt;
+      color: #0b5d3b;
+      border-bottom: 2px solid #0b5d3b;
+      padding-bottom: 4px;
+      margin: 22px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #102a1f;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    .callout {
+      border-left: 4px solid #0b5d3b;
+      background: #f2f7f4;
+      padding: 10px 13px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout strong { color: #0b5d3b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-size: 8.6pt;
+      page-break-inside: auto;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th, td {
+      border: 1px solid #d2ddd6;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e9f2ec;
+      color: #0b3c27;
+      font-weight: 700;
+    }
+    code, pre {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 8.3pt;
+    }
+    code {
+      background: #eff4f0;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0b4a30;
+    }
+    pre {
+      background: #0f1f18;
+      color: #e6f2eb;
+      padding: 10px 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      line-height: 1.4;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .qa-card {
+      border: 1px solid #d5e0d9;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 9px;
+      background: #fbfdfb;
+      page-break-inside: avoid;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: #0b5d3b;
+      margin-bottom: 4px;
+    }
+    .qa-a {
+      color: #1d2f27;
+      margin: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 7.8pt;
+      font-weight: 700;
+      background: #e5efe9;
+      color: #0b5d3b;
+    }
+    .badge-post { background: #e3effc; color: #124a8c; }
+    .badge-put { background: #fef3dc; color: #8c5608; }
+    .badge-del { background: #fde8e8; color: #991b1b; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <p class="eyebrow">AccessMate · Pilot Campus Platform · Sector H-8, Islamabad</p>
+    <h1 class="doc-title">AccessMate: Complete Pitch, Problem-Solution, Theoretical &amp; REST API Documentation</h1>
+    <p class="subtitle">
+      Accessible Campus Wayfinding, Crowd-Verified Barrier Rerouting, Wheelchair Escort Dispatch,
+      and Paperless QR Gate Security — engineered for dual Full-Stack Node.js + Static Netlify deployment.
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="label">Frontend Stack</div>
+        <div class="value">React 19 · TypeScript · Vite 8 · Tailwind CSS v4</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Backend &amp; Static Hybrid</div>
+        <div class="value">Express 4 (Node 22 Native TS) + Netlify SPA Engine</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Routing &amp; Intelligence</div>
+        <div class="value">Multi-Criteria A* · Google Maps · Gemini 2.5 Flash</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Pilot Footprint</div>
+        <div class="value">16 Mapped Spaces &amp; Gates · 32 Graph Nodes · 40 Edges</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Accessibility Modes</div>
+        <div class="value">Wheelchair · Standard · Visual Aid · Shaded + EN/UR RTL</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Verification Status</div>
+        <div class="value">24/24 Unit Tests · Strict TypeScript · Dual Browser Verified</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Executive Summary:</strong> AccessMate closes the operational disconnect between outdoor campus mobility and physical gate security. Instead of generic road maps that strand wheelchair users at outdoor staircases or paper gate registers that cannot track overdue visitors, AccessMate pairs step-free multi-criteria A* routing (with real-time barrier rerouting and live Start Navigation) with QR-based CNIC/passport + vehicle check-in and RBAC security oversight.
+    </div>
+
+    <div class="toc-box">
+      <h3>Contents</h3>
+      <div class="toc-grid">
+        <div>1. Complete Pitch &amp; Stakeholder Value Proposition</div>
+        <div>5. System Architecture &amp; Dual-Host Execution</div>
+        <div>2. Problem Statement &amp; Operational Failure Modes</div>
+        <div>6. Complete REST API Reference (28 Endpoints)</div>
+        <div>3. Solutions &amp; Reviewer Q&amp;A (Answers)</div>
+        <div>7. Security Controls, Error Telemetry &amp; Deployment</div>
+        <div>4. Theoretical &amp; Algorithmic Foundations</div>
+        <div>8. Verification Checklist &amp; Operational Readiness</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>1. Complete Pitch &amp; Value Proposition</h2>
+  <p>
+    <strong>One-Line Elevator Pitch:</strong> <em>AccessMate is an accessible campus navigation and digital QR gate security platform that turns any multi-acre university campus into a verifiable, step-free, bilingual (English &amp; Urdu RTL) environment—where students with disabilities never hit unmapped stairs and security gates eliminate paper registers in seconds.</em>
+  </p>
+
+  <h3>Why Now &amp; Why Campus Infrastructure Matters</h3>
+  <p>
+    Across Pakistani higher education and Sector H-8 campuses, institutions maintain multi-block academic quadrangles, terrace staircases, unpaved detours, shuttle stops, and three or more perimeter security checkpoints. Generic navigation apps end at the roadside gate—they have no awareness of ramp grades (1:12 concrete slopes vs. 1:14 stone inclines), tactile paving continuity, shaded corridors during 42°C summer months, elevator outages, or which gate permits vehicles versus wheelchair lifts. Meanwhile, gate security still relies on handwritten logbooks that miss repeat flagged visitors, lack verifiable photo proof, and offer zero checkout reconciliation.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Stakeholder Group</th>
+        <th>Primary Pain Point</th>
+        <th>AccessMate Capability</th>
+        <th>Measurable Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Wheelchair &amp; Mobility-Impaired Students</strong></td>
+        <td>Stranded mid-route by unlisted steps, steep curbs, or blocked ramps.</td>
+        <td>Wheelchair A* mode enforces infinite penalty on stairs &amp; blocked edges; Start Navigation tracks step-by-step arrival.</td>
+        <td>100% step-free connectivity across all 16 campus buildings and gates.</td>
+      </tr>
+      <tr>
+        <td><strong>Visually Impaired &amp; Low-Vision Visitors</strong></td>
+        <td>Poor signage, missing tactile tiles, and non-spoken web maps.</td>
+        <td>Visual Aid A* weighting prioritizes tactile paving + high-contrast mode + Web Speech EN/UR step narration.</td>
+        <td>Automated tactile coverage % reporting and 1-click voice guidance.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Visitors &amp; Parents</strong></td>
+        <td>Slow manual gate entry queues and confusion locating blocks (e.g., Facilitation vs. ICT).</td>
+        <td>QR Standee self-registration generates a cryptographic digital pass + direct step-free route to the host block.</td>
+        <td>Gate check-in under 45 seconds with vehicle plate + CNIC photo verification.</td>
+      </tr>
+      <tr>
+        <td><strong>Gate Operators &amp; Security Guards</strong></td>
+        <td>Illegible paper registers, fake IDs, and unmonitored overdue visitors.</td>
+        <td>Scan-to-checkout via pass URL/receipt token, magic-byte photo storage, automatic 6h overdue &amp; watchlist alerts.</td>
+        <td>Real-time On-Campus vs. Checked-Out headcount and formula-safe CSV export.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Administrators</strong></td>
+        <td>No central visibility into broken ramps, shuttle status, or escort dispatches.</td>
+        <td>RBAC Admin Console to manage buildings, shuttles, barriers, staff accounts, escort queues, and future campus drafts.</td>
+        <td>Live barrier-to-detour propagation across every user map instantly.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Detailed Problem Statement</h2>
+  <p>AccessMate directly solves five compounding physical, digital, and operational failures found on large multi-building campuses:</p>
+  <ol>
+    <li><strong>The "Last 400 Meters" Accessibility Blind Spot:</strong> Outdoor consumer maps stop at campus perimeter roads. Inside campus grounds, shortcuts between administrative and academic terraces frequently use steps (e.g., Admin-to-Library stone terrace steps or South Terrace approaches) with no metadata for ramp grade, elevator presence, or tactile tile coverage.</li>
+    <li><strong>Static Maps Ignore Live Physical Barriers:</strong> Even when an accessible ramp exists on paper, construction work, parked maintenance carts, or elevator outages temporarily block step-free travel. Static PDFs and signs cannot dynamically reroute users around a hazard.</li>
+    <li><strong>Language &amp; Sensory Exclusion:</strong> Bilingual student populations and visiting parents often prefer Urdu (right-to-left script) and spoken turn-by-turn directions rather than dense English street diagrams.</li>
+    <li><strong>Insecure, Slow, Paper-Based Perimeter Logs:</strong> Manual gate logbooks expose full citizen CNIC numbers openly on clipboard desks, fail to bind an ID card photograph or vehicle license plate reliably to an exit timestamp, and cannot alert guards when a flagged plate or overdue visitor remains on campus after hours.</li>
+    <li><strong>Infrastructure Deployment Fragility:</strong> Many university pilots fail when teams have only static web hosting (e.g., Netlify CDN) or a containerized Node server without complex external database provisioning. Applications must work reliably in both full-stack server environments and zero-backend static deployments.</li>
+  </ol>
+
+  <h2 class="page-break">3. Solutions &amp; Answers (Architecture + Stakeholder Q&amp;A)</h2>
+  <p>
+    AccessMate implements an integrated, dual-deployment platform uniting six core operational modules:
+    <strong>(1)</strong> Role-based Startup Hub (Visitor / Student / Navigate Map / Admin Login),
+    <strong>(2)</strong> Dual Interactive Campus Map (2D Architectural Vector Schematic + Bounds-Locked Google Maps Campus Mode) with live animated <em>Start Navigation</em>,
+    <strong>(3)</strong> Crowdsourced Barrier Reporting coupled live into A* edge weights,
+    <strong>(4)</strong> Live Wheelchair &amp; Visual-Guide Escort Dispatch,
+    <strong>(5)</strong> Bilingual English / Urdu RTL + Voice Guidance + AI Campus Assistant, and
+    <strong>(6)</strong> Cryptographic QR Gate Self-Entry, Exit Checkout &amp; RBAC Security Console.
+  </p>
+
+  <div class="qa-card">
+    <div class="qa-q">Q1. How does AccessMate guarantee wheelchair users are never routed down stairs, even if a primary ramp gets blocked?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> Every campus walkway edge carries explicit boolean flags (<code>wheelchairAccessible</code>, <code>hasStairs</code>, <code>hasTactilePaving</code>, <code>isShaded</code>) plus a dynamic <code>blockedEdgeIds</code> set derived from open or in-progress reports with <code>blocksStepFree === true</code>. In <code>wheelchair</code> mode, any edge with stairs, non-accessible geometry, or an active step-free blockage is assigned edge cost <code>Infinity</code>, mathematically guaranteeing the A* solver selects an alternate step-free path (verified across all 16 buildings by automated unit tests).
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q2. What happens when a user clicks "Start Navigation" inside the Campus Map?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> Clicking <strong>Start Navigation</strong> engages an interactive step-by-step guided journey HUD displaying remaining meters, live ETA, compass heading (e.g., <code>N 0°</code>), next/previous step stepping, animated campus position progress along the polyline, pause/resume controls, optional spoken Web Speech voice instructions, and clean automatic or user-triggered completion via <strong>End Navigation</strong>.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q3. Can outside Google Maps users accidentally pan away from the campus or lose indoor building accuracy?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> No. When switching to <em>Google Maps (Campus)</em>, <code>getAiouCampusBounds(anchor)</code> computes strict latitude/longitude bounds enclosing ~640m E–W and ~440m N–S around Sector H-8 (<code>strictBounds: true</code>), and internal blocks are anchored via metric offsets (<code>0.42 m/unit</code>) from the Places-resolved campus center—falling back seamlessly to the 2D Campus Map if Maps quota or API key is absent.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q4. How do you protect visitor CNIC and ID photo privacy against casual leaks or CSV spreadsheet hacks?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> Visitor check-in is write-only: the visitor receives a masked pass + 20-byte cryptographic <code>receiptToken</code> required for public exit verification. Staff dashboards display only masked CNICs (<code>61101-•••••••-1</code>) by default; viewing the full document requires an explicit audited <code>POST /api/admin/gate-entries/:id/reveal</code> action logging timestamp <code>lastRevealedAt</code>. Uploaded ID photos validate leading magic bytes (JPEG/PNG/WebP) to block spoofed SVG/HTML payloads and are served with <code>Cache-Control: private, no-store</code>. All CSV exports neutralize spreadsheet formula prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, CR).
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q5. How does the same codebase run on both a full-stack Node.js server (Cloud Run) and static Netlify hosting?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> The Express server uses explicit <code>.ts</code> relative imports compatible with Node.js v22 native TypeScript execution (`npm start` -> `node server.ts`) backed by atomic persistence in <code>data/accessmate-db.json</code>. Simultaneously, <code>netlify.toml</code> and <code>public/_redirects</code> rewrite SPA paths to <code>dist/index.html</code>. When deployed statically on Netlify without Express, <code>src/utils/api.ts</code> detects non-JSON HTML responses (via <code>StaticHostUnavailableError</code>) or connection refusals and transparently routes every read, write, QR pass, barrier report, escort dispatch, assistant query, and admin action through the full-parity <code>staticFallbackApi.ts</code> persisted in browser <code>localStorage</code>.
+    </p>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">Q6. How does AccessMate ensure multi-campus expansion never leaks one university's buildings or visitor logs to another?</div>
+    <p class="qa-a">
+      <strong>Answer:</strong> Every entity (<code>Building</code>, <code>NavNode</code>, <code>NavEdge</code>, <code>TransportRoute</code>, <code>AccessibilityReport</code>, <code>GateEntryRecord</code>, <code>EscortRequest</code>, <code>WatchlistRule</code>) requires an explicit <code>institution_id</code> foreign key. Both the pathfinder and server repository filters scope every query strictly to the active tenant slug, and reserved draft tenants remain completely isolated with zero published buildings or logs.
+    </p>
+  </div>
+
+  <h2 class="page-break">4. Theoretical &amp; Algorithmic Foundations</h2>
+
+  <h3>4.1 Multi-Criteria Accessibility-Weighted A* Pathfinding</h3>
+  <p>
+    The campus walkway network is modeled as a weighted undirected planar graph <code>G = (V, E)</code> isolated by tenant <code>institution_id</code>, where <code>V</code> represents buildings, gates, shuttle stops, ramp landings, and stair junctions in <code>1120 × 720</code> schematic coordinate space, and <code>E</code> represents physical walkways annotated with metric length <code>d(e)</code> and accessibility attributes.
+  </p>
+  <p>The solver minimizes total path cost <code>f(v) = g(v) + h(v)</code> using an admissible Euclidean lower-bound heuristic:</p>
+  <pre>h(u, v) = sqrt((u.x - v.x)^2 + (u.y - v.y)^2) * 0.28   [meters]</pre>
+  <p>
+    Because the schematic scale averages ~0.32–0.42 meters per SVG pixel and all mode multipliers satisfy <code>w(e) &ge; d(e)</code>, scaling Euclidean pixel separation by <code>0.28</code> guarantees <code>h(u, goal) &le; d*(u, goal)</code> (strict admissibility), ensuring A* always discovers the mathematically optimal accessible path without overestimation.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Routing Profile</th>
+        <th>Edge Cost Function w(e)</th>
+        <th>Blocked Edge Penalty (e &isin; B)</th>
+        <th>Assumed Speed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>wheelchair</code></td>
+        <td><code>&infin;</code> if <code>!wheelchairAccessible || hasStairs</code>; else <code>d(e)</code></td>
+        <td><code>&infin;</code> (strict hard exclusion)</td>
+        <td>62 m/min (1.05 m/s)</td>
+      </tr>
+      <tr>
+        <td><code>visual</code></td>
+        <td><code>d(e) &times; (hasStairs ? 2.4 : 1) &times; (!hasTactile ? 1.55 : 1) &times; (!isShaded ? 1.1 : 1)</code></td>
+        <td><code>&infin;</code> (strict hard exclusion)</td>
+        <td>56 m/min (0.94 m/s)</td>
+      </tr>
+      <tr>
+        <td><code>shaded</code></td>
+        <td><code>d(e) &times; (!isShaded ? 1.65 : 1) &times; (hasStairs ? 1.25 : 1)</code></td>
+        <td><code>6.0 &times; d(e)</code> (heavy detour)</td>
+        <td>68 m/min (1.15 m/s)</td>
+      </tr>
+      <tr>
+        <td><code>standard</code></td>
+        <td><code>d(e)</code> (shortest physical walkway distance)</td>
+        <td><code>6.0 &times; d(e)</code> (heavy detour)</td>
+        <td>78 m/min (1.32 m/s)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Turn Geometry, Geodesic Projection &amp; 3D Spatial Transform</h3>
+  <ul>
+    <li><strong>Turn Classification:</strong> Given consecutive nodes <code>prev &rarr; curr &rarr; next</code>, unit vector cosine similarity <code>cos(&theta;) = (v1 &middot; v2) / (|v1||v2|) &gt; 0.78</code> emits <code>straight</code> (~38° cone); otherwise the 2D determinant cross product <code>v1.x * v2.y - v1.y * v2.x &gt; 0</code> determines <code>right</code> vs. <code>left</code> in downward-Y screen space.</li>
+    <li><strong>Spherical Haversine Distance &amp; Bearing:</strong> Real GPS coordinates compute geodesic meters via mean Earth radius <code>R = 6,371,000 m</code> and forward azimuth bearing normalized to <code>[0°, 360°)</code> across 8 cardinal sectors (N, NE, E, SE, S, SW, W, NW).</li>
+    <li><strong>Bounds-Clamped Geo Projection:</strong> Schematic building offsets map to WGS84 coordinates around the Places-resolved campus anchor using local tangent linearization <code>&Delta;lat = (northM / R) * (180/&pi;)</code> and <code>&Delta;lng = (eastM / (R * cos(lat))) * (180/&pi;)</code> at <code>0.42 m/unit</code>.</li>
+    <li><strong>3D World Coordinate Mapping:</strong> 2D coordinates <code>(x, y)</code> centered at <code>(560, 360)</code> project to centered Y-up world coordinates via <code>X = (x - 560)/20</code>, <code>Z = (y - 360)/20</code>, bounded inside <code>X &isin; [-24, 24], Z &isin; [-14, 14]</code>.</li>
+  </ul>
+
+  <h3>4.3 Data Integrity, Auth &amp; Security Controls</h3>
+  <ul>
+    <li><strong>Password &amp; Session Cryptography:</strong> Staff passwords use per-user 16-byte random salt + Node <code>crypto.scryptSync(..., 64)</code> verified via constant-time <code>crypto.timingSafeEqual</code>. Sessions store 32-byte random hex Bearer tokens with 24-hour TTL and per-IP sliding-window rate limiting (max 12 failures per 10 minutes &rarr; HTTP 429).</li>
+    <li><strong>Magic-Byte Media Validation:</strong> Client and server strip-verify base64 Data URLs (&le; 2.5 MB) and inspect leading binary headers: PNG (<code>89 50 4E 47</code>), JPEG (<code>FF D8 FF</code>), or WebP (<code>RIFF....WEBP</code>), neutralizing extension/MIME spoofing.</li>
+    <li><strong>Atomic Persistence &amp; Migration:</strong> Full-stack state persists via temp-file write + rename into <code>data/accessmate-db.json</code>, automatically migrating legacy institution labels on load while safeguarding visitor photos in <code>data/uploads/</code>.</li>
+  </ul>
+
+  <h2>5. System Architecture &amp; Data Entities</h2>
+  <pre>
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    React 19 + TypeScript SPA (Vite 8)                   │
+│  Startup Hub │ Navigate (2D + Google Maps) │ Directory │ Transport │ QR │
+└──────────────────────────┬──────────────────────────────────────────────┘
+                           │ src/utils/api.ts (JSON-first transport)
+             ┌─────────────┴───────────────────────────┐
+             ▼ (Full-Stack Node / Cloud Run)           ▼ (Netlify Static CDN / Offline)
+┌────────────────────────────────────┐   ┌──────────────────────────────────────────┐
+│ Express 4 Server (server.ts)       │   │ StaticFallbackApi (staticFallbackApi.ts) │
+│ • 28 REST endpoints (/api/*)       │   │ • Triggered on non-JSON HTML / 5xx/net   │
+│ • scrypt RBAC + Bearer sessions    │   │ • Full CRUD, A* blocklist, QR checkout   │
+│ • Gemini 2.5 Flash Assistant       │   │ • Local deterministic Campus Q&A         │
+│ • data/accessmate-db.json + uploads│   │ • Browser localStorage persistence       │
+└────────────────────────────────────┘   └──────────────────────────────────────────┘</pre>
+
+  <p><strong>Core Domain Models (<code>src/types/campus.ts</code>):</strong> <code>Institution</code>, <code>Building</code> (16 seeded entities with floor count, hours, coordinates, and <code>AccessibilityFeatures</code>), <code>NavNode</code> (32 nodes), <code>NavEdge</code> (40 edges), <code>TransportRoute</code> (4 campus/city/metro shuttles), <code>AccessibilityReport</code> (crowdsourced hazards with <code>blocksStepFree</code> flag), <code>GateEntryRecord</code> (masked &amp; full CNIC/passport + vehicle plate + hashed <code>receiptToken</code> + ID photo file), <code>EscortRequest</code>, <code>WatchlistRule</code>, and <code>StaffAccountRecord</code> (roles: <code>Campus Administrator</code> and <code>Gate Operator</code>).</p>
+
+  <h2 class="page-break">6. Complete REST API Reference (28 Endpoints)</h2>
+  <p>
+    All endpoints operate under base path <code>/api</code>, accept and return <code>application/json</code> (except binary image and CSV export endpoints), and scope data cleanly via <code>institution_id</code> (default: <code>aiou-h8-islamabad</code>). Protected endpoints require <code>Authorization: Bearer &lt;token&gt;</code>.
+  </p>
+
+  <h3>6.1 Public Campus, Routing Reports, Escort &amp; AI Assistant APIs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method &amp; Path</th>
+        <th>Auth</th>
+        <th>Request Query / JSON Body</th>
+        <th>Success Response &amp; Key Status Codes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/institutions</code></td>
+        <td>Public</td>
+        <td>None</td>
+        <td><code>200</code> <code>{ defaultInstitutionId, institutions[] }</code> (only non-sensitive public institution summaries)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/campus</code></td>
+        <td>Public</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> <code>{ institution, buildings, nodes, edges, transport, reports, blockedEdgeIds }</code> · <code>404</code> unconfigured/missing tenant</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/reports</code></td>
+        <td>Public</td>
+        <td><code>{ institution_id?, locationLabel, category, severity, blocksStepFree, description, reporterRole, buildingId?, edgeId? }</code></td>
+        <td><code>201</code> <code>{ report }</code> (immediately updates <code>blockedEdgeIds</code> if <code>blocksStepFree=true</code>) · <code>400</code> validation · <code>404</code> missing tenant</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/escort-requests</code></td>
+        <td>Public</td>
+        <td><code>{ institution_id?, requesterName, phone, pickupBuildingId, destinationBuildingId, assistanceType, notes? }</code></td>
+        <td><code>201</code> <code>{ request }</code> (<code>wheelchair_shuttle | visual_guide | medical_priority</code>) · <code>400</code> fieldErrors</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/assistant</code></td>
+        <td>Public</td>
+        <td><code>{ institution_id?, question }</code> (2–400 chars)</td>
+        <td><code>200</code> <code>{ answer, recommendedBuildingIds[], accessibleTip, source }</code> via Gemini 2.5 Flash · <code>400/429/502/503</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Digital QR Gate Self-Registration &amp; Exit Verification APIs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method &amp; Path</th>
+        <th>Auth</th>
+        <th>Request Query / JSON Body</th>
+        <th>Success Response &amp; Key Status Codes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/gate-entries</code></td>
+        <td>Public (Write-only)</td>
+        <td><code>{ gateId, visitorName, documentType: 'cnic'|'passport', documentNumber, phone, purpose, destinationBuildingId, arrivalMode: 'pedestrian'|'vehicle', vehicleType?, vehiclePlate?, vehicleColor?, idPhotoDataUrl }</code></td>
+        <td><code>201</code> <code>{ entry, receiptToken, institutionName, institutionLocation }</code> · <code>400</code> validation/magic-byte error · <code>403</code> restricted watchlist plate/doc</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/gate-entries/pass/:passCode</code></td>
+        <td>Receipt Token</td>
+        <td>Query: <code>?token=&lt;receiptToken&gt;</code></td>
+        <td><code>200</code> <code>{ entry, institutionName, institutionLocation }</code> · <code>404</code> pass not found or invalid token</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/gate-entries/pass/:passCode/checkout</code></td>
+        <td>Receipt Token</td>
+        <td>Body/Query: <code>{ token, checkedOutBy? }</code></td>
+        <td><code>200</code> <code>{ entry, institutionName, institutionLocation, alreadyCheckedOut }</code> · <code>400</code> missing token · <code>404</code> invalid token/pass</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.3 Staff Authentication APIs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method &amp; Path</th>
+        <th>Auth</th>
+        <th>Request Body</th>
+        <th>Success Response &amp; Key Status Codes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/auth/status</code></td>
+        <td>Public</td>
+        <td>None</td>
+        <td><code>200</code> <code>{ needsSetup, usesEnvOverride, adminEmailHint }</code></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/auth/bootstrap</code></td>
+        <td>Public (1-time)</td>
+        <td><code>{ name, email, password }</code> (&ge; 8 chars)</td>
+        <td><code>201</code> <code>{ token, user }</code> · <code>409</code> already bootstrapped · <code>429</code> rate limited</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/auth/login</code></td>
+        <td>Public</td>
+        <td><code>{ email, password }</code></td>
+        <td><code>200</code> <code>{ token, user }</code> · <code>401</code> invalid credentials · <code>429</code> rate limit (12/10m)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/auth/logout</code></td>
+        <td>Optional Bearer</td>
+        <td>Header: <code>Authorization: Bearer ...</code></td>
+        <td><code>200</code> <code>{ ok: true }</code> (revokes active session token)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/auth/me</code></td>
+        <td>Staff</td>
+        <td>Header: <code>Authorization: Bearer ...</code></td>
+        <td><code>200</code> <code>{ user: { id, name, email, role } }</code> · <code>401</code> unauthenticated</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.4 Protected Gate Operations &amp; Campus Admin RBAC APIs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Method &amp; Path</th>
+        <th>Min Role</th>
+        <th>Parameters / Body</th>
+        <th>Success Response &amp; Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/overview</code></td>
+        <td>Staff (Any)</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> Real-time KPI summary (buildings, open reports, visitors inside, overdue count, pending escorts)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/gate-entries</code></td>
+        <td>Staff (Any)</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> <code>{ entries[] }</code> with masked documents, watchlist flags, <code>isOverdue</code>, repeat-visit counts</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/gate-entries/export</code></td>
+        <td>Staff (Any)</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> <code>text/csv</code> formula-neutralized download (<code>Cache-Control: private, no-store</code>)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/gate-entries/:id/photo</code></td>
+        <td>Staff (Any)</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> Binary JPEG/PNG/WebP ID card photo (<code>Cache-Control: private, no-store</code>) · <code>404</code> missing</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/admin/gate-entries/:id/reveal</code></td>
+        <td>Staff (Any)</td>
+        <td>Body: <code>{ institution_id? }</code></td>
+        <td><code>200</code> Audited unmasked document reveal (updates <code>lastRevealedAt</code>)</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/admin/gate-entries/:id/checkout</code></td>
+        <td>Staff (Any)</td>
+        <td>Body: <code>{ institution_id? }</code></td>
+        <td><code>200</code> <code>{ entry }</code> stamped with <code>exitTime</code> and staff operator name</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/escort-requests</code><br><span class="badge badge-put">PATCH</span> <code>/api/admin/escort-requests/:id</code></td>
+        <td>Staff (Any)</td>
+        <td><code>{ status?, assignedUnit?, staffNote? }</code></td>
+        <td><code>200</code> List or update escort queue (<code>pending | dispatched | completed | cancelled</code>)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> <code>/api/admin/watchlist</code></td>
+        <td>Staff (Any)</td>
+        <td>Query: <code>?institution_id=...</code></td>
+        <td><code>200</code> Masked active/inactive plate &amp; document security rules</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> <code>/api/admin/watchlist</code><br><span class="badge badge-put">PATCH</span> / <span class="badge badge-del">DELETE</span> <code>/api/admin/watchlist/:id</code></td>
+        <td>Admin Only</td>
+        <td><code>{ matchType: 'plate'|'document', pattern, severity: 'advisory'|'restrict', reason }</code></td>
+        <td><code>201/200</code> Create, toggle active flag, or delete watchlist rule · <code>403</code> for Gate Operator</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> / <span class="badge badge-put">PUT</span> / <span class="badge badge-del">DELETE</span> <code>/api/admin/buildings(/:id)</code></td>
+        <td>Admin Only</td>
+        <td><code>{ name, code, category, floors, hours, accessibility, ... }</code></td>
+        <td><code>201/200</code> Upsert or delete campus block (<code>aiou-gate-1</code> deletion protected with <code>400</code>)</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> / <span class="badge badge-put">PATCH</span> <code>/api/admin/reports(/:id)</code></td>
+        <td>Admin Only</td>
+        <td><code>{ status?, severity?, adminNote?, blocksStepFree? }</code></td>
+        <td><code>200</code> Triage barrier reports and release step-free walkway edges when resolved</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-post">POST</span> / <span class="badge badge-put">PUT</span> / <span class="badge badge-del">DELETE</span> <code>/api/admin/transport(/:id)</code></td>
+        <td>Admin Only</td>
+        <td><code>{ code, name, kind, stops[], frequency, status, wheelchairLift }</code></td>
+        <td><code>201/200</code> Manage internal shuttle, city point, and metro feeder statuses</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> / <span class="badge badge-post">POST</span> / <span class="badge badge-del">DELETE</span> <code>/api/admin/institutions(/draft/:id)</code></td>
+        <td>Admin Only</td>
+        <td><code>{ id, name, shortName, location, city, country }</code></td>
+        <td><code>200/201</code> View tenants or create/remove isolated future campus draft slugs</td>
+      </tr>
+      <tr>
+        <td><span class="badge">GET</span> / <span class="badge badge-post">POST</span> / <span class="badge badge-put">PATCH</span> <code>/api/admin/staff(/:id)</code></td>
+        <td>Admin Only</td>
+        <td><code>{ name, email, role, password }</code> / <code>{ active }</code></td>
+        <td><code>200/201</code> Manage staff accounts (self-deactivation blocked) · Unknown <code>/api/*</code> returns <code>404 JSON</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. Deployment Modes, Environment Configuration &amp; Diagnostics</h2>
+
+  <h3>7.1 Dual Deployment Matrix</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Target Platform</th>
+        <th>Build &amp; Start Command</th>
+        <th>Routing &amp; Persistence Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Netlify Static CDN</strong></td>
+        <td>Build: <code>npm run build</code><br>Publish: <code>dist</code></td>
+        <td><code>netlify.toml</code> + <code>public/_redirects</code> serve SPA fallback <code>/* -> /index.html (200)</code>. <code>src/utils/api.ts</code> catches HTML responses on <code>/api/*</code> via <code>StaticHostUnavailableError</code> and engages <code>staticFallbackApi.ts</code> (persisted in <code>localStorage</code> key <code>accessmate_static_store_v1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Full-Stack Node.js / Cloud Run</strong></td>
+        <td>Build: <code>npm run build</code><br>Start: <code>node server.ts</code> (Node 22+)</td>
+        <td>All relative backend imports use explicit <code>.ts</code> extensions for Node 22 native TypeScript resolution. Express serves REST <code>/api/*</code> + static <code>dist/</code>, persisting state in <code>data/accessmate-db.json</code> and ID photos in <code>data/uploads/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 Environment Variables (<code>.env.example</code>)</h3>
+  <ul>
+    <li><code>GEMINI_API_KEY</code> (server-only): Enables Gemini 2.5 Flash campus assistant responses on <code>POST /api/assistant</code>.</li>
+    <li><code>VITE_GOOGLE_MAPS_API_KEY</code> (optional client key): Enables live Google Maps (Campus) bounds-locked map and Places anchor lookup.</li>
+    <li><code>ADMIN_EMAIL</code> &amp; <code>ADMIN_PASSCODE</code> (optional server overrides): Configures non-bootstrap administrator override credentials.</li>
+  </ul>
+
+  <h3>7.3 Error Telemetry &amp; Automated Verification</h3>
+  <p>
+    Server boot, Express errors, validation rejections, auth throttling, and process signals record timestamped diagnostics into <code>data/dev-server-errors.log</code> with automatic 1 MB file rotation (<code>.prev</code>). The codebase passes <strong>24/24 unit tests</strong> (<code>npx tsx --test src/utils/*.test.ts server/*.test.ts</code>), zero TypeScript lint errors (<code>tsc --noEmit</code>), Vite production bundling (<code>vite build</code>), and headless Chromium verification across both full-stack Express and simulated Netlify static CDN hosting.
+  </p>
+
+</body>
+</html>

@@ -138,7 +138,7 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [unconfiguredNotice, setUnconfiguredNotice] = useState<string | null>(
     initial.requestedInstitution !== DEFAULT_INSTITUTION_ID
-      ? `Requested institution "${initial.requestedInstitution}" is not yet configured. Showing the active pilot campus: Allama Iqbal Open University (AIOU), Sector H-8, Islamabad.`
+      ? `Requested institution "${initial.requestedInstitution}" is not yet configured. Showing the active Campus.`
       : null,
   );
 
@@ -170,7 +170,7 @@ export function App() {
       setLoadError(null);
     } catch (err) {
       setLoadError(
-        err instanceof ApiError ? err.message : 'Unable to load AIOU Sector H-8 campus data.',
+        err instanceof ApiError ? err.message : 'Unable to load Campus data.',
       );
     } finally {
       setLoading(false);
@@ -319,18 +319,6 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8F6] text-[#102019] relative">
-      {/* Fixed very dim AIOU emblem watermark across the entire app */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden"
-      >
-        <img
-          src="/assets/aistudio/image_deee92d0.png"
-          alt=""
-          className="w-[min(65vw,560px)] h-auto opacity-[0.12] brightness-110 contrast-150 select-none mix-blend-multiply"
-        />
-      </div>
-
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0B5D3B] focus:text-white focus:rounded-lg focus:text-sm"
@@ -509,10 +497,10 @@ export function App() {
             <p>
               <span className="font-semibold text-[#0F1F18]">AccessMate</span>
               <span aria-hidden="true"> · </span>
-              <span>Pilot Campus: Allama Iqbal Open University (AIOU), Sector H-8, Islamabad</span>
+              <span>Pilot Campus · Sector H-8, Islamabad</span>
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <span className="font-mono text-[11px]">{institutionId}</span>
+              <span className="font-mono text-[11px]">{campus?.institution.shortName ?? 'Campus'}</span>
               <button
                 type="button"
                 onClick={() => openGateCheckIn('aiou-gate-1')}

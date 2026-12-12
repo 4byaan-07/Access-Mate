@@ -263,7 +263,7 @@ export function DirectoryView({
               Recent accessibility notices
             </h2>
             <p className="text-sm text-[#4F6158]">
-              Reported by AIOU students, faculty, and visitors. Confirmed pathway closures reroute Wheelchair navigation automatically.
+              Reported by Campus students, faculty, and visitors. Confirmed pathway closures reroute Wheelchair navigation automatically.
             </p>
           </div>
           <span className="text-xs text-[#5B6D64] font-mono tabular-nums">
@@ -274,7 +274,7 @@ export function DirectoryView({
         <div className="surface-panel bg-white border border-[#D8E0DA] rounded-xl divide-y divide-[#E9EEEB]">
           {campus.reports.length === 0 ? (
             <p className="p-6 text-sm text-[#5A6B62]">
-              No active accessibility barriers are reported across AIOU Sector H-8.
+              No active accessibility barriers are reported across Campus.
             </p>
           ) : (
             campus.reports.map((report) => (

@@ -10,6 +10,9 @@
 Here is the live link : https://access-mate-two.vercel.app
 
 
+Aistudio live link : https://accessmate.ai.studio
+
+
 
 Here is the log file (Errors saves link) : https://github.com/4byaan-07/Access-Mate/blob/main/server/logger.test.ts
 

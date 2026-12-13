@@ -4,10 +4,10 @@
  Abdul Basit (Bug bounty and Media Manager) ;
  Abdur Rehman Butt (Site testing and Review) ;
 
- portfolio link : https://access-mate-two.vercel.app
+ portfolio link : https://zer0-day.ai.studio
 
  
-Here is the live link : https://accessmate.ai.studio
+Here is the live link : https://access-mate-two.vercel.app
 
 
 

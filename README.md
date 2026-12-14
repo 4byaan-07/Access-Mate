@@ -26,6 +26,10 @@ Here is the technical instruction and architechture pdf : https://github.com/4by
 **Active Pilot Institution:** Allama Iqbal Open University (AIOU), Sector H-8, Ashfaq Ahmed Road, Islamabad, Pakistan  
 **Languages:** English (`LTR`) & Urdu / اردو (`RTL`) with bilingual Web Speech API voice guidance
 
+
+
+Admin password : AIOU123 and there is no Gmail added
+
 AccessMate is a full-stack accessible campus wayfinding, digital gate security, and disability-support operations platform designed specifically around the physical realities of **Allama Iqbal Open University (AIOU), Sector H-8, Islamabad**. It connects visitors, students with mobility or visual needs, shuttle services, and gate security teams in one unified bilingual application.
 
 ---

@@ -4,6 +4,9 @@
  Abdul Basit (Bug bounty and Media Manager) ;
  Abdur Rehman Butt (Site testing and Review) ;
 
+
+ Oral demo vedio link : https://drive.google.com/file/d/1f1Cw_-PoZha9pm4dP5dFlsLGJCFD-l5U/view?usp=drivesdk
+
  portfolio link : https://zer0-day.ai.studio
 
  
